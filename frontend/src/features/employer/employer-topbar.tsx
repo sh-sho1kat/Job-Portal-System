@@ -34,7 +34,7 @@ export function EmployerTopbar() {
   const pageTitle = currentPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[color:var(--border)] bg-[var(--neu-surface)] [background-image:var(--neu-fill-raised)]">
+    <header className="sticky top-0 z-30 border-b border-[color:var(--border)] bg-[color-mix(in_srgb,var(--neu-surface)_88%,transparent)] backdrop-blur-md supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--neu-surface)_78%,transparent)]">
       <div className="flex h-16 items-center gap-2 px-3 sm:px-4 md:px-6">
         <SidebarTrigger
           label="Toggle employer navigation"
@@ -102,21 +102,14 @@ export function EmployerTopbar() {
           <Link
             to="/employer/settings"
             aria-label="Open account settings"
-            className="flex items-center gap-2 rounded-full py-1 pe-1 ps-1 outline-hidden transition-colors duration-[var(--neu-duration)] hover:bg-[var(--neu-surface-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)] sm:pe-2.5 motion-reduce:transition-none"
+            title="Account settings"
+            className="flex size-9 shrink-0 items-center justify-center rounded-full outline-hidden transition-colors duration-[var(--neu-duration)] hover:bg-[var(--neu-surface-soft)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)] motion-reduce:transition-none"
           >
             <Avatar size="sm">
               <AvatarFallback className="text-[11px] font-bold text-[var(--neu-accent-ink)]">
                 {EMPLOYER.user.initials}
               </AvatarFallback>
             </Avatar>
-            <span className="hidden min-w-0 text-left lg:block">
-              <span className="block truncate text-xs font-semibold leading-tight text-[var(--foreground)]">
-                {EMPLOYER.user.firstName} {EMPLOYER.user.lastName}
-              </span>
-              <span className="mt-0.5 block truncate text-[10px] leading-tight text-[var(--muted-foreground)]">
-                {EMPLOYER.user.role}
-              </span>
-            </span>
           </Link>
         </div>
       </div>

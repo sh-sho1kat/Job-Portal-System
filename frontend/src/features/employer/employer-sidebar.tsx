@@ -5,7 +5,7 @@ import {
   Building02Icon,
   CheckmarkBadge04Icon,
   DashboardSquare01Icon,
-  Home01Icon,
+  LogOutIcon,
   Settings02Icon,
   UserMultipleIcon,
 } from '@hugeicons/core-free-icons'
@@ -22,10 +22,12 @@ import {
   SidebarGroupLabel,
   SidebarHeader,
   SidebarMenu,
+  SidebarMenuButton,
   SidebarMenuItem,
   SidebarMenuLink,
   useSidebar,
 } from '@/components/ui/sidebar'
+import { signOut } from '@/features/user/profile/data'
 import { cn } from '@/lib/utils'
 import { EMPLOYER } from './dashboard/data'
 
@@ -114,6 +116,7 @@ function EmployerNavItem({ item, collapsed, active }: { item: NavItem; collapsed
  * becomes a drawer on mobile (the shared Sidebar handles both).
  */
 export function EmployerSidebar() {
+  const navigate = useNavigate()
   const { pathname } = useLocation()
   const { state, isMobile, setOpenMobile } = useSidebar()
   // The mobile sheet always shows the full rail, even when the desktop rail
@@ -122,6 +125,12 @@ export function EmployerSidebar() {
 
   const isActive = (item: NavItem) =>
     item.end ? pathname === item.to : pathname === item.to || pathname.startsWith(`${item.to}/`)
+
+  const handleSignOut = async () => {
+    setOpenMobile(false)
+    await signOut()
+    navigate('/')
+  }
 
   return (
     <Sidebar
@@ -213,10 +222,23 @@ export function EmployerSidebar() {
           )}
         </div>
 
-        <SidebarRouteLink to="/jobs" tooltip="Job board">
-          <HugeiconsIcon icon={Home01Icon} strokeWidth={1.8} aria-hidden="true" className="size-4.5 shrink-0" />
-          <span className="truncate">Job board</span>
-        </SidebarRouteLink>
+        <SidebarMenu>
+          <SidebarMenuItem>
+            <SidebarMenuButton
+              tooltip="Log out"
+              onClick={() => {
+                void handleSignOut()
+              }}
+              className={cn(
+                'text-[var(--muted-foreground)] transition-colors duration-[var(--neu-duration)]',
+                'hover:text-[color:var(--destructive)] focus-visible:text-[color:var(--destructive)]',
+              )}
+            >
+              <HugeiconsIcon icon={LogOutIcon} strokeWidth={1.8} aria-hidden="true" className="size-4.5 shrink-0" />
+              <span className="truncate">Log out</span>
+            </SidebarMenuButton>
+          </SidebarMenuItem>
+        </SidebarMenu>
       </SidebarFooter>
     </Sidebar>
   )

@@ -313,6 +313,36 @@
   color: var(--neu-success-text);
 }
 
+/* Employer rail: a slightly deeper clay tone than the page so the sidebar reads
+   as its own surface, with a soft edge where it meets the content. Both the
+   desktop panel and the mobile drawer share the fill. */
+:root.employer-theme {
+  --neu-sidebar-fill: linear-gradient(
+    180deg,
+    color-mix(in srgb, #e2d7cb 46%, #efe8df),
+    color-mix(in srgb, #e2d7cb 18%, #efe8df)
+  );
+  --neu-sidebar-edge: color-mix(in srgb, #6a584d 18%, transparent);
+}
+
+:root.employer-theme.dark {
+  /* Dark: match the topbar exactly, which paints the surface at 78% over the
+     page background — so rail and navbar read as one flat tone. */
+  --neu-sidebar-fill: linear-gradient(
+    180deg,
+    color-mix(in srgb, var(--neu-surface) 78%, var(--background)),
+    color-mix(in srgb, var(--neu-surface) 78%, var(--background))
+  );
+  --neu-sidebar-edge: color-mix(in srgb, #f8eee6 7%, transparent);
+}
+
+:root.employer-theme [data-slot='sidebar-inner'],
+:root.employer-theme [data-sidebar='sidebar'][data-mobile='true'] > div:nth-child(2) {
+  background-color: var(--neu-surface);
+  background-image: var(--neu-sidebar-fill);
+  box-shadow: inset -1px 0 0 var(--neu-sidebar-edge);
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
