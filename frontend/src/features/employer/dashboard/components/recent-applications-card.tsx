@@ -1,5 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
-import { ArrowRight01Icon, StarIcon } from '@hugeicons/core-free-icons'
+import { ArrowRight01Icon, MapPinIcon, StarIcon } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
 
 import { Avatar, AvatarFallback } from '@/components/ui/avatar'
@@ -163,9 +163,18 @@ export function RecentApplicationsCard() {
                   </span>
                 </span>
 
-                {/* Position */}
-                <span className="hidden min-w-0 truncate text-[13px] text-[var(--muted-foreground)] md:block">
-                  {application.role}
+                {/* Position + job location */}
+                <span className="hidden min-w-0 flex-col gap-0.5 md:flex">
+                  <span className="truncate text-[13px] text-[var(--foreground)]">{application.role}</span>
+                  <span className="flex items-center gap-1 text-[11px] text-[var(--muted-foreground)]">
+                    <HugeiconsIcon
+                      icon={MapPinIcon}
+                      strokeWidth={1.8}
+                      aria-hidden="true"
+                      className="size-3 shrink-0"
+                    />
+                    <span className="truncate">{application.location}</span>
+                  </span>
                 </span>
 
                 {/* Status */}
@@ -198,6 +207,10 @@ export function RecentApplicationsCard() {
                 {/* Mobile-only summary line under the name */}
                 <span className="col-span-2 flex flex-wrap items-center gap-2 text-[11.5px] text-[var(--muted-foreground)] md:hidden">
                   <span className="truncate">{application.role}</span>
+                  <span aria-hidden="true" className="text-[var(--muted-foreground)]/50">
+                    ·
+                  </span>
+                  <span className="truncate">{application.location}</span>
                   <span aria-hidden="true" className="text-[var(--muted-foreground)]/50">
                     ·
                   </span>

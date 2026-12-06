@@ -168,6 +168,8 @@ export interface RecentApplication {
   name: string
   initials: string
   role: string
+  /** Job location — from the job's flattened `JobLocation` (city/state/country). */
+  location: string
   /** `Instant` — ISO timestamp of submission (`ApplicationResponse.appliedAt`). */
   appliedAt: string
   status: ApplicationStatus
@@ -183,6 +185,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Ayesha Rahman',
     initials: 'AR',
     role: 'Senior Backend Engineer',
+    location: 'Austin, TX',
     appliedAt: '2025-12-02T10:42:00Z',
     status: 'REVIEWING',
     screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 92 },
@@ -193,6 +196,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Tanvir Hasan',
     initials: 'TH',
     role: 'Product Designer',
+    location: 'Remote · Austin, TX',
     appliedAt: '2025-12-02T09:15:00Z',
     status: 'PENDING',
     screening: { aiShortListStatus: 'NOT_SCREENED', aiScore: null },
@@ -203,6 +207,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Mira Chowdhury',
     initials: 'MC',
     role: 'Frontend Engineer',
+    location: 'Austin, TX',
     appliedAt: '2025-12-01T16:38:00Z',
     status: 'SHORTLISTED',
     screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 84 },
@@ -213,6 +218,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Rafi Ahmed',
     initials: 'RA',
     role: 'Frontend Engineer',
+    location: 'Austin, TX',
     appliedAt: '2025-12-01T14:07:00Z',
     status: 'INTERVIEW_SCHEDULED',
     screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 88 },
@@ -223,6 +229,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Nusrat Jahan',
     initials: 'NJ',
     role: 'Senior Backend Engineer',
+    location: 'Austin, TX',
     appliedAt: '2025-12-01T11:26:00Z',
     status: 'PENDING',
     screening: { aiShortListStatus: 'NOT_SCREENED', aiScore: null },
@@ -233,6 +240,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Sadia Karim',
     initials: 'SK',
     role: 'QA Engineer',
+    location: 'Dallas, TX',
     appliedAt: '2025-11-30T17:52:00Z',
     status: 'PENDING',
     screening: { aiShortListStatus: 'PENDING_REVIEW', aiScore: 61 },
@@ -243,6 +251,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Imran Hossain',
     initials: 'IH',
     role: 'DevOps Engineer',
+    location: 'Remote · Austin, TX',
     appliedAt: '2025-11-30T09:04:00Z',
     status: 'REVIEWING',
     screening: { aiShortListStatus: 'PENDING_REVIEW', aiScore: 54 },
@@ -253,6 +262,7 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Tania Sultana',
     initials: 'TS',
     role: 'DevOps Engineer',
+    location: 'Remote · Austin, TX',
     appliedAt: '2025-11-29T15:47:00Z',
     status: 'REJECTED',
     screening: { aiShortListStatus: 'REVIEW_RECOMMENDED', aiScore: 47 },
