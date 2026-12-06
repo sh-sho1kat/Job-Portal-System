@@ -31,6 +31,36 @@ export type JobStatus =
 
 export type BadgeTone = 'default' | 'primary' | 'soft' | 'outline' | 'destructive' | 'success'
 
+/** The backend's `CompanyStatus` enum (company-service). `ACTIVE` = verified. */
+export type CompanyStatus = 'PENDING_VERIFICATION' | 'ACTIVE' | 'SUSPENDED'
+
+/** The backend's `AiShortListStatus` enum (application-service screening snapshot). */
+export type AiShortListStatus =
+  | 'NOT_SCREENED'
+  | 'AUTO_SHORTLISTED'
+  | 'REVIEW_RECOMMENDED'
+  | 'PENDING_REVIEW'
+
+/** Mirrors the backend's `ApplicationScreeningResponse`. */
+export interface ApplicationScreening {
+  aiShortListStatus: AiShortListStatus
+  aiScore: number | null
+}
+
+export const AI_SHORTLIST_STATUS_LABEL: Record<AiShortListStatus, string> = {
+  NOT_SCREENED: 'Not screened',
+  AUTO_SHORTLISTED: 'Auto-shortlisted',
+  REVIEW_RECOMMENDED: 'Review recommended',
+  PENDING_REVIEW: 'Awaiting review',
+}
+
+/**
+ * Employer identity. `company` mirrors `CompanyResponse` from
+ * company-service (GET /api/companies/my-company); shortName, initials, and
+ * headquarters are derived for the UI — headquarters comes from the company's
+ * locations where `headquarters` is true. Verification is companyStatus,
+ * exactly as the backend models it.
+ */
 export const EMPLOYER = {
   company: {
     id: 1,
@@ -39,13 +69,13 @@ export const EMPLOYER = {
     initials: 'ZT',
     tagline: 'Building scalable microservices & modern web apps.',
     headquarters: 'Austin, TX, USA',
-    status: 'ACTIVE',
-    verified: true,
+    companyStatus: 'ACTIVE',
   },
   user: {
     firstName: 'Farhan',
     lastName: 'Kabir',
     initials: 'FK',
+    /** Display label for the backend's ROLE_EMPLOYER. */
     role: 'Hiring manager',
   },
 } as const
@@ -138,10 +168,12 @@ export interface RecentApplication {
   name: string
   initials: string
   role: string
-  appliedLabel: string
+  /** `Instant` — ISO timestamp of submission (`ApplicationResponse.appliedAt`). */
+  appliedAt: string
   status: ApplicationStatus
-  /** null = not screened yet (backend AiShortListStatus NOT_SCREENED). */
-  match: number | null
+  /** Mirrors `ApplicationScreeningResponse` on the application. */
+  screening: ApplicationScreening
+  /** `ApplicationResponse.isStarred`. */
   starred: boolean
 }
 
@@ -151,9 +183,9 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Ayesha Rahman',
     initials: 'AR',
     role: 'Senior Backend Engineer',
-    appliedLabel: '2h ago',
+    appliedAt: '2025-12-02T10:42:00Z',
     status: 'REVIEWING',
-    match: 92,
+    screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 92 },
     starred: true,
   },
   {
@@ -161,9 +193,9 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Tanvir Hasan',
     initials: 'TH',
     role: 'Product Designer',
-    appliedLabel: '5h ago',
+    appliedAt: '2025-12-02T09:15:00Z',
     status: 'PENDING',
-    match: null,
+    screening: { aiShortListStatus: 'NOT_SCREENED', aiScore: null },
     starred: false,
   },
   {
@@ -171,9 +203,9 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Mira Chowdhury',
     initials: 'MC',
     role: 'Frontend Engineer',
-    appliedLabel: 'Yesterday',
+    appliedAt: '2025-12-01T16:38:00Z',
     status: 'SHORTLISTED',
-    match: 84,
+    screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 84 },
     starred: false,
   },
   {
@@ -181,9 +213,9 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Rafi Ahmed',
     initials: 'RA',
     role: 'Frontend Engineer',
-    appliedLabel: 'Yesterday',
+    appliedAt: '2025-12-01T14:07:00Z',
     status: 'INTERVIEW_SCHEDULED',
-    match: 88,
+    screening: { aiShortListStatus: 'AUTO_SHORTLISTED', aiScore: 88 },
     starred: false,
   },
   {
@@ -191,9 +223,39 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
     name: 'Nusrat Jahan',
     initials: 'NJ',
     role: 'Senior Backend Engineer',
-    appliedLabel: '2 days ago',
+    appliedAt: '2025-12-01T11:26:00Z',
     status: 'PENDING',
-    match: null,
+    screening: { aiShortListStatus: 'NOT_SCREENED', aiScore: null },
+    starred: false,
+  },
+  {
+    id: 'app-6',
+    name: 'Sadia Karim',
+    initials: 'SK',
+    role: 'QA Engineer',
+    appliedAt: '2025-11-30T17:52:00Z',
+    status: 'PENDING',
+    screening: { aiShortListStatus: 'PENDING_REVIEW', aiScore: 61 },
+    starred: false,
+  },
+  {
+    id: 'app-7',
+    name: 'Imran Hossain',
+    initials: 'IH',
+    role: 'DevOps Engineer',
+    appliedAt: '2025-11-30T09:04:00Z',
+    status: 'REVIEWING',
+    screening: { aiShortListStatus: 'PENDING_REVIEW', aiScore: 54 },
+    starred: false,
+  },
+  {
+    id: 'app-8',
+    name: 'Tania Sultana',
+    initials: 'TS',
+    role: 'DevOps Engineer',
+    appliedAt: '2025-11-29T15:47:00Z',
+    status: 'REJECTED',
+    screening: { aiShortListStatus: 'REVIEW_RECOMMENDED', aiScore: 47 },
     starred: false,
   },
 ]

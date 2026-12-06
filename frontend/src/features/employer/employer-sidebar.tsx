@@ -182,13 +182,15 @@ export function EmployerSidebar() {
               </p>
               <p className="mt-0.5 flex items-center gap-1 truncate text-[10.5px] leading-tight text-[var(--muted-foreground)]">
                 Verified employer
-                <HugeiconsIcon
-                  icon={CheckmarkBadge04Icon}
-                  strokeWidth={1.8}
-                  role="img"
-                  aria-label="Verified company"
-                  className="size-3 shrink-0 text-[var(--neu-accent-ink)]"
-                />
+                {EMPLOYER.company.companyStatus === 'ACTIVE' && (
+                  <HugeiconsIcon
+                    icon={CheckmarkBadge04Icon}
+                    strokeWidth={1.8}
+                    role="img"
+                    aria-label="Verified company"
+                    className="size-3 shrink-0 text-[var(--neu-accent-ink)]"
+                  />
+                )}
               </p>
             </div>
           </div>
