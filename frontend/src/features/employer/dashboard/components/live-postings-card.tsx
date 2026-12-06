@@ -13,7 +13,7 @@ import { JOB_STATUS_LABEL, JOB_STATUS_TONE, LIVE_POSTINGS } from '../data'
  */
 export function LivePostingsCard() {
   return (
-    <Card variant="raised" className="mt-5 gap-0 overflow-hidden py-0">
+    <Card variant="raised" className="gap-0 overflow-hidden py-0">
       <CardHeader className="px-5 pt-5 md:px-6 md:pt-6">
         <CardTitle>Your postings</CardTitle>
         <CardDescription>Current and recent roles across your hiring desk.</CardDescription>

@@ -45,8 +45,8 @@ export function AiInsightsCard() {
         <CardDescription>Findings from today's automated screening run.</CardDescription>
       </CardHeader>
 
-      <CardContent className="px-0 pt-4">
-        <ul className="flex flex-col">
+      <CardContent className="flex flex-1 flex-col px-0 pt-4">
+        <ul className="flex flex-1 flex-col justify-evenly">
           {AI_INSIGHTS.map((insight, index) => (
             <li key={insight.id}>
               <Link
@@ -78,7 +78,7 @@ export function AiInsightsCard() {
         </ul>
       </CardContent>
 
-      <div className="border-t border-[color:var(--border)] px-5 py-3 md:px-6">
+      <div className="mt-auto flex h-12 items-center border-t border-[color:var(--border)] px-5 md:px-6">
         <Link
           to="/employer/ai-screening"
           className="group inline-flex items-center gap-1.5 rounded-[var(--neu-radius-small)] text-[12.5px] font-semibold text-[var(--neu-accent-ink)] outline-hidden transition-colors duration-[var(--neu-duration)] hover:text-[color:var(--accent-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)] motion-reduce:transition-none"

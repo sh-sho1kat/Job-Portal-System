@@ -87,28 +87,33 @@ export function EmployerDashboardPage() {
         </div>
       </div>
 
-      <MetricRibbon metrics={METRICS} />
+      {/* One rhythm for every section below the header. */}
+      <div className="mt-6 flex flex-col gap-5">
+        <MetricRibbon metrics={METRICS} />
 
-      <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
-        <ApplicationsChart />
-        <aside aria-label="Pipeline and actions" className="flex min-w-0 flex-col gap-5">
+        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
+          {/* Two aligned rows — each pair stretches to equal height so the card
+              edges and footer strips line up across the columns. */}
+          <ApplicationsChart />
           <PipelineCard />
-          <AttentionCard />
+
           <AiInsightsCard />
-          <CompanyCard />
-        </aside>
+          <AttentionCard />
+        </div>
+
+        {/* Full width: the candidate table needs the whole row to breathe. */}
+        <RecentApplicationsCard />
+
+        <LivePostingsCard />
+
+        <CompanyCard />
+
+        <p className="text-xs leading-relaxed text-[var(--muted-foreground)]">
+          Figures are placeholders while the employer data layer is wired. Company, posting,
+          application, and screening shapes already follow company-service, job-service, and
+          application-service.
+        </p>
       </div>
-
-      {/* Full width: the candidate table needs the whole row to breathe. */}
-      <RecentApplicationsCard />
-
-      <LivePostingsCard />
-
-      <p className="mt-6 text-xs leading-relaxed text-[var(--muted-foreground)]">
-        Figures are placeholders while the employer data layer is wired. Company, posting,
-        application, and screening shapes already follow company-service, job-service, and
-        application-service.
-      </p>
     </div>
   )
 }

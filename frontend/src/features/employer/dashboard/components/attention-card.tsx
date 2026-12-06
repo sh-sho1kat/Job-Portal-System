@@ -1,5 +1,6 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  ArrowRight01Icon,
   ArrowUpRight01Icon,
   Calendar03Icon,
   TaskDone01Icon,
@@ -8,7 +9,8 @@ import {
 import { Link } from 'react-router-dom'
 
 import { Badge } from '@/components/ui/badge'
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { buttonClassName } from '@/components/ui/button'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
 import { Separator } from '@/components/ui/separator'
 import { ATTENTION_ITEMS } from '../data'
 
@@ -32,8 +34,8 @@ export function AttentionCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="px-0 pt-4">
-        <ul className="flex flex-col">
+      <CardContent className="flex flex-1 flex-col px-0 pt-4">
+        <ul className="flex flex-1 flex-col justify-evenly">
           {ATTENTION_ITEMS.map((item, index) => (
             <li key={item.id}>
               <Link
@@ -70,6 +72,20 @@ export function AttentionCard() {
           ))}
         </ul>
       </CardContent>
+
+      <CardFooter className="mt-2 h-12 border-t border-[color:var(--border)] px-3">
+        <Link
+          to="/employer/applications"
+          className={buttonClassName({
+            variant: 'ghost',
+            size: 'sm',
+            className: 'w-full justify-between text-[var(--neu-accent-ink)]',
+          })}
+        >
+          Review all applications
+          <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} aria-hidden="true" className="size-3.5" />
+        </Link>
+      </CardFooter>
     </Card>
   )
 }

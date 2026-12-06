@@ -61,7 +61,7 @@ export function CompanyCard() {
         </div>
       </CardContent>
 
-      <CardFooter className="mt-4 border-t border-[color:var(--border)] px-3 py-2">
+      <CardFooter className="mt-4 h-12 border-t border-[color:var(--border)] px-3">
         <Link
           to="/employer/company"
           className={buttonClassName({
