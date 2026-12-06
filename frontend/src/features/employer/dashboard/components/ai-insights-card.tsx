@@ -8,7 +8,8 @@ import {
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
 
-import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card'
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card'
+import { buttonClassName } from '@/components/ui/button'
 import { Separator } from '@/components/ui/separator'
 import { AI_INSIGHTS } from '../data'
 
@@ -45,7 +46,7 @@ export function AiInsightsCard() {
         <CardDescription>Findings from today's automated screening run.</CardDescription>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col px-0 pt-4">
+      <CardContent className="flex flex-1 flex-col px-0 pt-5">
         <ul className="flex flex-1 flex-col justify-evenly">
           {AI_INSIGHTS.map((insight, index) => (
             <li key={insight.id}>
@@ -78,20 +79,19 @@ export function AiInsightsCard() {
         </ul>
       </CardContent>
 
-      <div className="mt-auto flex h-12 items-center border-t border-[color:var(--border)] px-5 md:px-6">
+      <CardFooter className="mt-auto h-12 border-t border-[color:var(--border)] px-3">
         <Link
           to="/employer/ai-screening"
-          className="group inline-flex items-center gap-1.5 rounded-[var(--neu-radius-small)] text-[12.5px] font-semibold text-[var(--neu-accent-ink)] outline-hidden transition-colors duration-[var(--neu-duration)] hover:text-[color:var(--accent-foreground)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[color:var(--ring)] motion-reduce:transition-none"
+          className={buttonClassName({
+            variant: 'ghost',
+            size: 'sm',
+            className: 'w-full justify-between text-[var(--neu-accent-ink)]',
+          })}
         >
           View AI Dashboard
-          <HugeiconsIcon
-            icon={ArrowRight01Icon}
-            strokeWidth={2}
-            aria-hidden="true"
-            className="size-3.5 transition-transform duration-[var(--neu-duration)] group-hover:translate-x-0.5 motion-reduce:transition-none"
-          />
+          <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} aria-hidden="true" className="size-3.5" />
         </Link>
-      </div>
+      </CardFooter>
     </Card>
   )
 }

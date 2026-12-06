@@ -91,14 +91,18 @@ export function EmployerDashboardPage() {
       <div className="mt-6 flex flex-col gap-5">
         <MetricRibbon metrics={METRICS} />
 
-        <div className="grid gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
-          {/* Two aligned rows — each pair stretches to equal height so the card
-              edges and footer strips line up across the columns. */}
-          <ApplicationsChart />
-          <PipelineCard />
+        {/* Two independent columns: the chart grows into its own column when
+            the exact-data table opens — the right column never moves. */}
+        <div className="grid items-start gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
+          <div className="flex min-w-0 flex-col gap-5">
+            <ApplicationsChart />
+            <AiInsightsCard />
+          </div>
 
-          <AiInsightsCard />
-          <AttentionCard />
+          <aside aria-label="Pipeline and actions" className="flex min-w-0 flex-col gap-5">
+            <PipelineCard />
+            <AttentionCard />
+          </aside>
         </div>
 
         {/* Full width: the candidate table needs the whole row to breathe. */}

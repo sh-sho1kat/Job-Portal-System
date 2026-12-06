@@ -18,7 +18,7 @@ export function PipelineCard() {
     <Card variant="raised" className="gap-0 py-0">
       <CardHeader className="px-5 pt-5 md:px-6 md:pt-6">
         <CardTitle>Hiring pipeline</CardTitle>
-        <CardDescription>Candidates moving through your live roles.</CardDescription>
+        <CardDescription className="truncate">Candidates across your live roles.</CardDescription>
         <div className="col-start-2 row-span-2 row-start-1 justify-self-end">
           <Badge variant="soft" className="rounded-full px-2.5 py-0.5 text-[11px]">
             {total} candidates
@@ -26,10 +26,10 @@ export function PipelineCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="flex flex-1 flex-col px-5 pt-5 md:px-6">
-        <ul className="flex flex-1 flex-col justify-evenly gap-3.5">
+      <CardContent className="px-5 pt-[1.375rem] md:px-6">
+        <ul className="flex flex-col gap-6">
           {PIPELINE.map((stage) => (
-            <li key={stage.id} className="grid gap-1.5">
+            <li key={stage.id} className="grid gap-2">
               <div className="flex items-baseline justify-between gap-3">
                 <span className="flex min-w-0 items-center gap-2 text-[13px] font-medium text-[var(--foreground)]">
                   <span
@@ -57,7 +57,7 @@ export function PipelineCard() {
         </ul>
       </CardContent>
 
-      <CardFooter className="mt-5 h-12 border-t border-[color:var(--border)] px-3">
+      <CardFooter className="mt-[1.875rem] h-12 border-t border-[color:var(--border)] px-3">
         <Link
           to="/employer/applications"
           className={buttonClassName({
