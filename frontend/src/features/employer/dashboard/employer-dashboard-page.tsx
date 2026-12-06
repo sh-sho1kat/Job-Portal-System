@@ -11,6 +11,7 @@ import { buttonClassName } from '@/components/ui/button'
 import { EMPLOYER, METRICS } from './data'
 import { ApplicationsChart } from './components/applications-chart'
 import { AttentionCard } from './components/attention-card'
+import { AiInsightsCard } from './components/ai-insights-card'
 import { CompanyCard } from './components/company-card'
 import { LivePostingsCard } from './components/live-postings-card'
 import { MetricRibbon } from './components/metric-ribbon'
@@ -97,6 +98,7 @@ export function EmployerDashboardPage() {
         <aside aria-label="Pipeline and actions" className="flex min-w-0 flex-col gap-5">
           <PipelineCard />
           <AttentionCard />
+          <AiInsightsCard />
           <CompanyCard />
         </aside>
       </div>

@@ -198,6 +198,43 @@ export const RECENT_APPLICATIONS: RecentApplication[] = [
   },
 ]
 
+export type AiInsightTone = 'shortlist' | 'review' | 'suggestion'
+
+export interface AiInsight {
+  id: string
+  tone: AiInsightTone
+  title: string
+  detail: string
+  href: string
+}
+
+export const AI_INSIGHTS: AiInsight[] = [
+  {
+    id: 'ai-auto-shortlist',
+    tone: 'shortlist',
+    title: '15 candidates auto-shortlisted today',
+    detail:
+      'Based on AI analysis, these candidates match 90%+ of your job requirements for the Senior React Developer position.',
+    href: '/employer/ai-screening',
+  },
+  {
+    id: 'ai-high-potential',
+    tone: 'review',
+    title: '3 high-potential candidates need review',
+    detail:
+      'These candidates have exceptional skills but limited experience. Worth considering for junior roles.',
+    href: '/employer/ai-screening',
+  },
+  {
+    id: 'ai-job-description',
+    tone: 'suggestion',
+    title: 'Suggestion: Update job description',
+    detail:
+      'Your DevOps Engineer posting has a low application rate. Consider adjusting the salary range or requirements.',
+    href: '/employer/jobs',
+  },
+]
+
 export interface LivePosting {
   id: string
   title: string
