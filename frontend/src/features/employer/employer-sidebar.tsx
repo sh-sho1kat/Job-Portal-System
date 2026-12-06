@@ -1,12 +1,17 @@
 import * as React from 'react'
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  AiBrain01Icon,
   Briefcase01Icon,
   Building02Icon,
   CheckmarkBadge04Icon,
+  CreditCardIcon,
   DashboardSquare01Icon,
   LogOutIcon,
+  Message01Icon,
   Settings02Icon,
+  TaskAddIcon,
+  UserCheckIcon,
   UserMultipleIcon,
 } from '@hugeicons/core-free-icons'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
@@ -39,14 +44,25 @@ interface NavItem {
   badge?: number
 }
 
+const OVERVIEW_NAV: NavItem[] = [
+  { label: 'Dashboard', to: '/employer', icon: DashboardSquare01Icon, end: true },
+]
+
 const WORKSPACE_NAV: NavItem[] = [
-  { label: 'Overview', to: '/employer', icon: DashboardSquare01Icon, end: true },
-  { label: 'Job postings', to: '/employer/jobs', icon: Briefcase01Icon },
+  { label: 'All jobs', to: '/employer/jobs', icon: Briefcase01Icon },
+  { label: 'Create job', to: '/employer/jobs/new', icon: TaskAddIcon },
   { label: 'Applications', to: '/employer/applications', icon: UserMultipleIcon, badge: 6 },
+  { label: 'Candidates', to: '/employer/candidates', icon: UserCheckIcon },
+]
+
+const TOOLS_NAV: NavItem[] = [
+  { label: 'AI screening', to: '/employer/ai-screening', icon: AiBrain01Icon },
+  { label: 'Messages', to: '/employer/messages', icon: Message01Icon, badge: 3 },
 ]
 
 const COMPANY_NAV: NavItem[] = [
   { label: 'Company profile', to: '/employer/company', icon: Building02Icon },
+  { label: 'Billing & plans', to: '/employer/billing', icon: CreditCardIcon },
   { label: 'Settings', to: '/employer/settings', icon: Settings02Icon },
 ]
 
@@ -181,10 +197,32 @@ export function EmployerSidebar() {
 
       <SidebarContent>
         <SidebarGroup>
+          <SidebarGroupLabel>Overview</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {OVERVIEW_NAV.map((item) => (
+                <EmployerNavItem key={item.to} item={item} collapsed={collapsed} active={isActive(item)} />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
           <SidebarGroupLabel>Workspace</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
               {WORKSPACE_NAV.map((item) => (
+                <EmployerNavItem key={item.to} item={item} collapsed={collapsed} active={isActive(item)} />
+              ))}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          <SidebarGroupLabel>Tools</SidebarGroupLabel>
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {TOOLS_NAV.map((item) => (
                 <EmployerNavItem key={item.to} item={item} collapsed={collapsed} active={isActive(item)} />
               ))}
             </SidebarMenu>

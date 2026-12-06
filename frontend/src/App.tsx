@@ -11,9 +11,14 @@ import { ResumesPage } from '@/features/user/resumes/resumes-page'
 import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import {
+  EmployerAiScreeningPage,
   EmployerApplicationsPage,
+  EmployerBillingPage,
+  EmployerCandidatesPage,
   EmployerCompanyPage,
+  EmployerCreateJobPage,
   EmployerJobsPage,
+  EmployerMessagesPage,
   EmployerSettingsPage,
 } from '@/features/employer/employer-section-pages'
 
@@ -37,8 +42,13 @@ export default function App() {
         <Route path="/employer" element={<EmployerLayout />}>
           <Route index element={<EmployerDashboardPage />} />
           <Route path="jobs" element={<EmployerJobsPage />} />
+          <Route path="jobs/new" element={<EmployerCreateJobPage />} />
           <Route path="applications" element={<EmployerApplicationsPage />} />
+          <Route path="candidates" element={<EmployerCandidatesPage />} />
+          <Route path="ai-screening" element={<EmployerAiScreeningPage />} />
+          <Route path="messages" element={<EmployerMessagesPage />} />
           <Route path="company" element={<EmployerCompanyPage />} />
+          <Route path="billing" element={<EmployerBillingPage />} />
           <Route path="settings" element={<EmployerSettingsPage />} />
         </Route>
       </Routes>

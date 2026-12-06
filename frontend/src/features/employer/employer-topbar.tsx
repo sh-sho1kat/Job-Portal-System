@@ -9,10 +9,15 @@ import { SidebarTrigger } from '@/components/ui/sidebar'
 import { EMPLOYER } from './dashboard/data'
 
 const PAGE_TITLES: Record<string, string> = {
-  '/employer': 'Overview',
-  '/employer/jobs': 'Job postings',
+  '/employer': 'Dashboard',
+  '/employer/jobs': 'All jobs',
+  '/employer/jobs/new': 'Create job',
   '/employer/applications': 'Applications',
+  '/employer/candidates': 'Candidates',
+  '/employer/ai-screening': 'AI screening',
+  '/employer/messages': 'Messages',
   '/employer/company': 'Company profile',
+  '/employer/billing': 'Billing & plans',
   '/employer/settings': 'Settings',
 }
 

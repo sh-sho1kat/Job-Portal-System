@@ -1,9 +1,14 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
+  AiBrain01Icon,
   ArrowLeft01Icon,
   Briefcase01Icon,
   Building02Icon,
+  CreditCardIcon,
+  Message01Icon,
   Settings02Icon,
+  TaskAddIcon,
+  UserCheckIcon,
   UserMultipleIcon,
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
@@ -114,6 +119,28 @@ export function EmployerApplicationsPage() {
   )
 }
 
+export function EmployerAiScreeningPage() {
+  return (
+    <EmployerSectionScaffold
+      title="AI screening"
+      description="Automated first-pass screening — match scores, shortlist suggestions, and review flags will live here."
+      icon={AiBrain01Icon}
+      planned={['Per-role screening criteria', 'Match score explanations', 'Review flagged applications']}
+    />
+  )
+}
+
+export function EmployerMessagesPage() {
+  return (
+    <EmployerSectionScaffold
+      title="Messages"
+      description="Conversations with candidates and your hiring team — offers, interview notes, and replies."
+      icon={Message01Icon}
+      planned={['Candidate threads', 'Interview coordination', 'Team mentions and templates']}
+    />
+  )
+}
+
 export function EmployerCompanyPage() {
   return (
     <EmployerSectionScaffold
@@ -121,6 +148,39 @@ export function EmployerCompanyPage() {
       description="Your public company page, verification, locations, and brand will live here."
       icon={Building02Icon}
       planned={['Edit the public profile', 'Manage locations and verification', 'Preview the careers page']}
+    />
+  )
+}
+
+export function EmployerCreateJobPage() {
+  return (
+    <EmployerSectionScaffold
+      title="Create job"
+      description="Draft a new role — description, requirements, and compensation will be composed here."
+      icon={TaskAddIcon}
+      planned={['Guided posting form', 'Save drafts and publish', 'Screening question setup']}
+    />
+  )
+}
+
+export function EmployerCandidatesPage() {
+  return (
+    <EmployerSectionScaffold
+      title="Candidates"
+      description="A talent pool across every role — search profiles, shortlist, and reach out."
+      icon={UserCheckIcon}
+      planned={['Search and filter profiles', 'Shortlists per role', 'Direct outreach and notes']}
+    />
+  )
+}
+
+export function EmployerBillingPage() {
+  return (
+    <EmployerSectionScaffold
+      title="Billing & plans"
+      description="Your subscription, featured-posting credits, and invoices will be managed here."
+      icon={CreditCardIcon}
+      planned={['Plan comparison and upgrade', 'Featured-posting credits', 'Invoices and payment methods']}
     />
   )
 }

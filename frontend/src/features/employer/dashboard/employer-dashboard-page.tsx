@@ -73,7 +73,7 @@ export function EmployerDashboardPage() {
             Last 30 days
           </span>
           <Link
-            to="/employer/jobs"
+            to="/employer/jobs/new"
             className={buttonClassName({
               variant: 'primary',
               className:
