@@ -8,6 +8,14 @@ import { ProfilePage } from '@/features/user/profile/profile-page'
 import { ApplicationsPage } from '@/features/user/applications/applications-page'
 import { SavedJobsPage } from '@/features/user/saved/saved-jobs-page'
 import { ResumesPage } from '@/features/user/resumes/resumes-page'
+import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
+import { EmployerLayout } from '@/features/employer/employer-layout'
+import {
+  EmployerApplicationsPage,
+  EmployerCompanyPage,
+  EmployerJobsPage,
+  EmployerSettingsPage,
+} from '@/features/employer/employer-section-pages'
 
 export default function App() {
   return (
@@ -24,6 +32,15 @@ export default function App() {
         <Route path="/saved" element={<SavedJobsPage />} />
         {/* The candidate's resumes — resume-service mirror in features/user/resumes. */}
         <Route path="/resumes" element={<ResumesPage />} />
+
+        {/* Employer workspace — dashboard shell plus its section scaffolds. */}
+        <Route path="/employer" element={<EmployerLayout />}>
+          <Route index element={<EmployerDashboardPage />} />
+          <Route path="jobs" element={<EmployerJobsPage />} />
+          <Route path="applications" element={<EmployerApplicationsPage />} />
+          <Route path="company" element={<EmployerCompanyPage />} />
+          <Route path="settings" element={<EmployerSettingsPage />} />
+        </Route>
       </Routes>
     </BrowserRouter>
   )

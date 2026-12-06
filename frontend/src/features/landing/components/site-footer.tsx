@@ -34,6 +34,11 @@ export function SiteFooter() {
                 Find Jobs
               </Link>
             </li>
+            <li>
+              <Link to="/employer" className={linkClass}>
+                For employers
+              </Link>
+            </li>
           </ul>
         </nav>
 

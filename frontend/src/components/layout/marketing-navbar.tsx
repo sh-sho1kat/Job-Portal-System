@@ -33,6 +33,9 @@ export function MarketingNavbar() {
           <a href="#about" className={navLinkClass}>
             About Us
           </a>
+          <Link to="/employer" className={`${navLinkClass} max-md:hidden`}>
+            For employers
+          </Link>
         </nav>
 
         <div className="flex items-center gap-2.5">

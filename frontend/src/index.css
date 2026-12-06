@@ -156,6 +156,163 @@
   --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* ---------------------------------------------------------------------------
+   Employer workspace — Clay palette.
+
+   Scoped to /employer: the layout puts `.employer-theme` on <html> while the
+   employer shell is mounted, so portals inherit it too. The finished candidate
+   screens keep their Graphite palette. Every colour below is taken from the
+   supplied Clay theme.
+   --------------------------------------------------------------------------- */
+:root.employer-theme {
+  --neu-font-sans: "Pretendard Variable", Pretendard, sans-serif;
+  --neu-font-mono: Consolas, monospace;
+  --background: #efe8df;
+  --foreground: #35271f;
+  --card: #efe8df;
+  --card-foreground: #35271f;
+  --popover: #f6efe7;
+  --popover-foreground: #35271f;
+  --primary: #d46b4c;
+  --primary-foreground: #2b140d;
+  --secondary: #e5dbd0;
+  --secondary-foreground: #35271f;
+  --muted: #e2d7cb;
+  --muted-foreground: #6a584d;
+  --neu-select-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%236a584d%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+  --accent: #faf4ec;
+  --accent-foreground: #a4573f;
+  --destructive: #c84851;
+  --destructive-foreground: #ffffff;
+  --success: #0a9b78;
+  --border: rgb(128 110 98 / 0.22);
+  --input: rgb(128 110 98 / 0.18);
+  --ring: #9c533c;
+  --radius: 14px;
+  --neu-surface: #efe8df;
+  --neu-surface-soft: #faf4ec;
+  --neu-surface-low: #e2d7cb;
+  --neu-edge: transparent;
+  --neu-shadow-dark: rgb(76 50 33 / 0.16);
+  --neu-shadow-light: rgb(255 255 255 / 0.90);
+  --neu-shadow-raised: -1px -1px 0px 0px color-mix(in srgb, rgb(255 255 255 / 0.90) 82%, transparent), 6px 6px 14px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -6px -6px 14px color-mix(in srgb, rgb(255 255 255 / 0.90) 74%, transparent);
+  --neu-shadow-raised-sm: -1px -1px 0px 0px color-mix(in srgb, rgb(255 255 255 / 0.90) 82%, transparent), 2px 2px 7px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -2px -2px 7px color-mix(in srgb, rgb(255 255 255 / 0.90) 64%, transparent);
+  --neu-shadow-inset: inset 2px 2px 7px rgb(76 50 33 / 0.16), inset -2px -2px 7px color-mix(in srgb, rgb(255 255 255 / 0.90) 86%, transparent);
+  --neu-shadow-inset-sm: inset 1px 1px 3px rgb(76 50 33 / 0.16), inset -1px -1px 3px rgb(255 255 255 / 0.90);
+  --neu-shadow-plate: 1px 2px 3px -1px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -1px -1px 0px 0px color-mix(in srgb, rgb(255 255 255 / 0.90) 82%, transparent), 4px 4px 10px -2px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -3px -3px 7px -1px color-mix(in srgb, rgb(255 255 255 / 0.90) 68%, transparent);
+  --neu-shadow-primary: 2px 3px 8px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -2px -2px 7px color-mix(in srgb, rgb(255 255 255 / 0.90) 64%, transparent), inset 1px 1px 2px color-mix(in srgb, #d46b4c 94%, white);
+  --neu-shadow-primary-hover: 3px 3px 10px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -3px -3px 10px color-mix(in srgb, rgb(255 255 255 / 0.90) 64%, transparent), inset 1px 1px 2px color-mix(in srgb, #d46b4c 94%, white);
+  --neu-fill-inset: linear-gradient(135deg, color-mix(in srgb, #e2d7cb 35%, #efe8df), color-mix(in srgb, #faf4ec 30%, #efe8df));
+  --neu-shadow-primary-inset: inset 2px 2px 5px color-mix(in srgb, #d46b4c 68%, black), inset -2px -2px 5px color-mix(in srgb, #d46b4c 78%, white);
+  --neu-shadow-destructive-inset: inset 2px 2px 5px color-mix(in srgb, #c84851 68%, black), inset -2px -2px 5px color-mix(in srgb, #c84851 78%, white);
+  --neu-overlay: rgb(15 23 42 / 0.28);
+  --neu-radius-control: 6px;
+  --neu-radius-small: 4px;
+  --neu-accent-ink: #9c533c;
+  --neu-radius-surface: 14px;
+  --neu-radius-overlay: 14px;
+  --neu-duration: 180ms;
+  --neu-fill-raised: linear-gradient(135deg, color-mix(in srgb, #faf4ec 12%, #efe8df), #efe8df);
+  --neu-fill-primary: linear-gradient(135deg, color-mix(in srgb, #d46b4c 94%, white), #d46b4c);
+  --neu-selected: color-mix(in srgb, #d46b4c 8%, #efe8df);
+  --neu-selected-border: color-mix(in srgb, #d46b4c 44%, rgb(128 110 98 / 0.22));
+  --neu-error-text: color-mix(in srgb, #c84851 76%, #35271f);
+  --neu-success-text: color-mix(in srgb, #0a9b78 65%, #35271f);
+  --neu-shadow-hover: -1px -1px 0px 0px color-mix(in srgb, rgb(255 255 255 / 0.90) 82%, transparent), 3px 3px 10px color-mix(in srgb, rgb(76 50 33 / 0.16) 92%, transparent), -3px -3px 10px color-mix(in srgb, rgb(255 255 255 / 0.90) 64%, transparent);
+  --neu-shadow-floating: 0 16px 40px rgb(76 50 33 / 0.16), 0 3px 8px rgb(76 50 33 / 0.16), inset 1px 1px 0 color-mix(in srgb, rgb(255 255 255 / 0.68) 45%, transparent);
+  --sidebar: #efe8df;
+  --sidebar-foreground: #35271f;
+  --sidebar-primary: #d46b4c;
+  --sidebar-primary-foreground: #2b140d;
+  --sidebar-accent: #faf4ec;
+  --sidebar-accent-foreground: #35271f;
+  --sidebar-border: rgb(128 110 98 / 0.22);
+  --sidebar-ring: #9c533c;
+  --chart-1: #d46b4c;
+  --chart-2: #a4573f;
+  --chart-3: #6a584d;
+  --chart-4: #e5dbd0;
+  --chart-5: #faf4ec;
+}
+
+:root.employer-theme.dark {
+  --neu-font-sans: "Pretendard Variable", Pretendard, sans-serif;
+  --neu-font-mono: Consolas, monospace;
+  --background: #211814;
+  --foreground: #f8eee6;
+  --card: #2a1f19;
+  --card-foreground: #f8eee6;
+  --popover: #2a1f19;
+  --popover-foreground: #f8eee6;
+  --primary: #f08b6b;
+  --primary-foreground: #21110b;
+  --secondary: #37281f;
+  --secondary-foreground: #f8eee6;
+  --muted: #18120f;
+  --muted-foreground: #b8a093;
+  --neu-select-arrow: url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22%23b8a093%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22m6%209%206%206%206-6%22%2F%3E%3C%2Fsvg%3E");
+  --accent: #382920;
+  --accent-foreground: #f08b6b;
+  --destructive: #ff7378;
+  --destructive-foreground: #111827;
+  --success: #40d6ad;
+  --border: rgb(255 255 255 / 0.10);
+  --input: rgb(255 255 255 / 0.12);
+  --ring: #f08b6b;
+  --radius: 14px;
+  --neu-surface: #2a1f19;
+  --neu-surface-soft: #382920;
+  --neu-surface-low: #18120f;
+  --neu-edge: color-mix(in srgb, #f8eee6 4%, transparent);
+  --neu-shadow-dark: rgb(0 0 0 / 0.46);
+  --neu-shadow-light: rgb(255 255 255 / 0.04);
+  --neu-shadow-raised: -1px -1px 0px 0px color-mix(in srgb, #f8eee6 10%, transparent), 6px 6px 14px rgb(0 0 0 / 0.46), -6px -6px 14px color-mix(in srgb, rgb(255 255 255 / 0.04) 94%, transparent);
+  --neu-shadow-raised-sm: -1px -1px 0px 0px color-mix(in srgb, #f8eee6 10%, transparent), 3px 3px 7px rgb(0 0 0 / 0.46), -3px -3px 7px color-mix(in srgb, rgb(255 255 255 / 0.04) 84%, transparent);
+  --neu-shadow-inset: inset 2px 2px 7px rgb(0 0 0 / 0.46), inset -2px -2px 7px color-mix(in srgb, rgb(255 255 255 / 0.04) 86%, transparent);
+  --neu-shadow-inset-sm: inset 1px 1px 3px rgb(0 0 0 / 0.46), inset -1px -1px 3px rgb(255 255 255 / 0.04);
+  --neu-shadow-plate: 1px 2px 3px -1px rgb(0 0 0 / 0.46), -1px -1px 0px 0px color-mix(in srgb, #f8eee6 10%, transparent), 4px 4px 10px -2px rgb(0 0 0 / 0.46), -3px -3px 7px -1px color-mix(in srgb, rgb(255 255 255 / 0.04) 84%, transparent);
+  --neu-shadow-primary: 3px 4px 8px rgb(0 0 0 / 0.46), -3px -3px 7px color-mix(in srgb, rgb(255 255 255 / 0.04) 84%, transparent), inset 1px 1px 2px color-mix(in srgb, #f08b6b 94%, white);
+  --neu-shadow-primary-hover: 4px 4px 10px rgb(0 0 0 / 0.46), -4px -4px 10px color-mix(in srgb, rgb(255 255 255 / 0.04) 84%, transparent), inset 1px 1px 2px color-mix(in srgb, #f08b6b 94%, white);
+  --neu-fill-inset: linear-gradient(135deg, color-mix(in srgb, #18120f 35%, #2a1f19), color-mix(in srgb, #382920 30%, #2a1f19));
+  --neu-shadow-primary-inset: inset 2px 2px 5px color-mix(in srgb, #f08b6b 68%, black), inset -2px -2px 5px color-mix(in srgb, #f08b6b 78%, white);
+  --neu-shadow-destructive-inset: inset 2px 2px 5px color-mix(in srgb, #ff7378 68%, black), inset -2px -2px 5px color-mix(in srgb, #ff7378 78%, white);
+  --neu-overlay: rgb(0 0 0 / 0.55);
+  --neu-radius-control: 6px;
+  --neu-radius-small: 4px;
+  --neu-accent-ink: #f08b6b;
+  --neu-radius-surface: 14px;
+  --neu-radius-overlay: 14px;
+  --neu-duration: 180ms;
+  --neu-fill-raised: linear-gradient(135deg, color-mix(in srgb, #382920 12%, #2a1f19), #2a1f19);
+  --neu-fill-primary: linear-gradient(135deg, color-mix(in srgb, #f08b6b 94%, white), #f08b6b);
+  --neu-selected: color-mix(in srgb, #f08b6b 8%, #2a1f19);
+  --neu-selected-border: color-mix(in srgb, #f08b6b 44%, rgb(255 255 255 / 0.10));
+  --neu-error-text: #ff7378;
+  --neu-success-text: #40d6ad;
+  --neu-shadow-hover: -1px -1px 0px 0px color-mix(in srgb, #f8eee6 10%, transparent), 4px 4px 10px rgb(0 0 0 / 0.46), -4px -4px 10px color-mix(in srgb, rgb(255 255 255 / 0.04) 84%, transparent);
+  --neu-shadow-floating: 0 16px 40px rgb(0 0 0 / 0.46), 0 3px 8px rgb(0 0 0 / 0.46), inset 1px 1px 0 color-mix(in srgb, rgb(255 255 255 / 0.075) 45%, transparent);
+  --sidebar: #2a1f19;
+  --sidebar-foreground: #f8eee6;
+  --sidebar-primary: #f08b6b;
+  --sidebar-primary-foreground: #21110b;
+  --sidebar-accent: #382920;
+  --sidebar-accent-foreground: #f8eee6;
+  --sidebar-border: rgb(255 255 255 / 0.10);
+  --sidebar-ring: #f08b6b;
+  --chart-1: #f08b6b;
+  --chart-2: #d46b4c;
+  --chart-3: #b8a093;
+  --chart-4: #37281f;
+  --chart-5: #f8eee6;
+}
+
+/* The Clay success green is tuned for fills; on a 12px badge or delta it needs
+   a darker ink to stay readable on the light surface. The tint is derived only
+   from the palette's success and foreground colours. */
+:root.employer-theme [data-slot="badge"][data-variant="success"] {
+  color: var(--neu-success-text);
+}
+
 @theme inline {
   --font-heading: var(--font-sans);
   --font-sans: 'Pretendard Variable', Pretendard, sans-serif;
