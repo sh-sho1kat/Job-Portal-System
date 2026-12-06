@@ -34,7 +34,7 @@ export function EmployerTopbar() {
   const pageTitle = currentPageTitle(pathname)
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[color:var(--border)] bg-[color-mix(in_srgb,var(--neu-surface)_88%,transparent)] backdrop-blur-md supports-[backdrop-filter]:bg-[color-mix(in_srgb,var(--neu-surface)_78%,transparent)]">
+    <header className="sticky top-0 z-30 border-b border-[color:var(--border)] bg-[var(--neu-sidebar-tone)]">
       <div className="flex h-16 items-center gap-2 px-3 sm:px-4 md:px-6">
         <SidebarTrigger
           label="Toggle employer navigation"
