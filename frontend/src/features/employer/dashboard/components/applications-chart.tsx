@@ -40,7 +40,7 @@ export function ApplicationsChart() {
         <CardDescription>Completed applications across every live role.</CardDescription>
       </CardHeader>
 
-      <CardContent className="px-5 pb-2 pt-5 md:px-6">
+      <CardContent className="flex flex-1 flex-col px-5 pb-2 pt-5 md:px-6">
         <div className="flex items-baseline justify-between gap-4">
           <p className="text-[30px] font-semibold leading-none tracking-[-0.04em] tabular-nums text-[var(--foreground)]">
             86
@@ -52,7 +52,7 @@ export function ApplicationsChart() {
           </p>
         </div>
 
-        <div className="relative mt-5 h-40 sm:h-48">
+        <div className="relative mt-5 min-h-40 flex-1 sm:min-h-48">
           {/* Horizontal guides sit behind the plot; the baseline doubles as the
               chart's axis. */}
           <div aria-hidden="true" className="absolute inset-0 flex flex-col justify-between">
@@ -137,7 +137,7 @@ export function ApplicationsChart() {
         </p>
       </CardContent>
 
-      <CardFooter className="mt-4 justify-between border-t border-[color:var(--border)] px-5 py-3 text-xs text-[var(--muted-foreground)] md:px-6">
+      <CardFooter className="mt-4 h-12 justify-between border-t border-[color:var(--border)] px-5 text-xs text-[var(--muted-foreground)] md:px-6">
         <span>
           Peak week: <span className="font-semibold text-[var(--foreground)]">16</span> applications
         </span>

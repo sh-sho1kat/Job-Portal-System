@@ -26,8 +26,8 @@ export function PipelineCard() {
         </div>
       </CardHeader>
 
-      <CardContent className="px-5 pt-5 md:px-6">
-        <ul className="flex flex-col gap-3.5">
+      <CardContent className="flex flex-1 flex-col px-5 pt-5 md:px-6">
+        <ul className="flex flex-1 flex-col justify-evenly gap-3.5">
           {PIPELINE.map((stage) => (
             <li key={stage.id} className="grid gap-1.5">
               <div className="flex items-baseline justify-between gap-3">
@@ -57,7 +57,7 @@ export function PipelineCard() {
         </ul>
       </CardContent>
 
-      <CardFooter className="mt-5 border-t border-[color:var(--border)] px-3 py-2">
+      <CardFooter className="mt-5 h-12 border-t border-[color:var(--border)] px-3">
         <Link
           to="/employer/applications"
           className={buttonClassName({

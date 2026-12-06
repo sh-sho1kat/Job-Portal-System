@@ -89,14 +89,14 @@ export function EmployerDashboardPage() {
 
       <MetricRibbon metrics={METRICS} />
 
-      <div className="mt-5 grid items-start gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
-        <div className="flex min-w-0 flex-col gap-5">
-          <ApplicationsChart />
-          <RecentApplicationsCard />
-        </div>
+      <div className="mt-5 grid gap-5 xl:grid-cols-[minmax(0,1.55fr)_minmax(19rem,0.82fr)]">
+        {/* Row 1: the two reads — chart and pipeline stretch to equal height
+            so their bottom edges line up. Row 2 starts on the same line too. */}
+        <ApplicationsChart />
+        <PipelineCard />
 
+        <RecentApplicationsCard />
         <aside aria-label="Pipeline and actions" className="flex min-w-0 flex-col gap-5">
-          <PipelineCard />
           <AttentionCard />
           <AiInsightsCard />
           <CompanyCard />
