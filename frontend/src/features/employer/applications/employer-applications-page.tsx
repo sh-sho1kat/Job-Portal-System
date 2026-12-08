@@ -88,6 +88,19 @@ export function EmployerApplicationsPage() {
   const [announcement, setAnnouncement] = React.useState('')
   const detailRef = React.useRef<HTMLDivElement>(null)
 
+  /**
+   * The job ledger hands off with `?job=<id>`. The filter initializer above
+   * applies it on mount; remove the param afterwards so clearing filters does
+   * not silently come back on refresh.
+   */
+  React.useEffect(() => {
+    if (!searchParams.has('job')) return
+
+    const next = new URLSearchParams(searchParams)
+    next.delete('job')
+    setSearchParams(next, { replace: true })
+  }, [searchParams, setSearchParams])
+
   const statusCounts = React.useMemo(() => {
     const next = { ...ALL_STATUS_COUNTS }
     for (const application of applications) next[application.status] += 1
