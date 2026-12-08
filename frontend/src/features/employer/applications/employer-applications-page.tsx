@@ -8,7 +8,7 @@ import {
   StarIcon,
   UserMultipleIcon,
 } from '@hugeicons/core-free-icons'
-import { Link } from 'react-router-dom'
+import { Link, useSearchParams } from 'react-router-dom'
 
 import { Badge } from '@/components/ui/badge'
 import { Button, buttonClassName } from '@/components/ui/button'
@@ -71,9 +71,15 @@ const ALL_STATUS_COUNTS: Record<ApplicationStatus, number> = {
  * queue. Below xl the detail opens in a sheet so the list keeps the viewport.
  */
 export function EmployerApplicationsPage() {
+  const [searchParams, setSearchParams] = useSearchParams()
   const [applications, setApplications] = React.useState<EmployerApplication[]>(APPLICATIONS)
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('ALL')
-  const [jobFilter, setJobFilter] = React.useState('ALL')
+  const [jobFilter, setJobFilter] = React.useState(() => {
+    const requested = searchParams.get('job')
+    return requested && JOB_OPTIONS.some((job) => String(job.id) === requested)
+      ? requested
+      : 'ALL'
+  })
   const [starredOnly, setStarredOnly] = React.useState(false)
   const [search, setSearch] = React.useState('')
   const [sort, setSort] = React.useState<SortOption>('newest')

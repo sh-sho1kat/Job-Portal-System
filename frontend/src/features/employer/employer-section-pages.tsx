@@ -96,17 +96,6 @@ function EmployerSectionScaffold({ title, description, icon, planned }: SectionP
   )
 }
 
-export function EmployerJobsPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Job postings"
-      description="Open a role, refine a draft, or close a search — every posting will be managed here."
-      icon={Briefcase01Icon}
-      planned={['Create and edit drafts', 'Publish and close postings', 'Track views and applicants']}
-    />
-  )
-}
-
 export function EmployerAiScreeningPage() {
   return (
     <EmployerSectionScaffold
