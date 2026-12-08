@@ -40,6 +40,7 @@ export type AiShortListStatus =
   | 'AUTO_SHORTLISTED'
   | 'REVIEW_RECOMMENDED'
   | 'PENDING_REVIEW'
+  | 'LOW_MATCH'
 
 /** Mirrors the backend's `ApplicationScreeningResponse`. */
 export interface ApplicationScreening {
@@ -52,6 +53,7 @@ export const AI_SHORTLIST_STATUS_LABEL: Record<AiShortListStatus, string> = {
   AUTO_SHORTLISTED: 'Auto-shortlisted',
   REVIEW_RECOMMENDED: 'Review recommended',
   PENDING_REVIEW: 'Awaiting review',
+  LOW_MATCH: 'Low match',
 }
 
 /**

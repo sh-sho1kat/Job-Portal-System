@@ -9,7 +9,6 @@ import {
   Settings02Icon,
   TaskAddIcon,
   UserCheckIcon,
-  UserMultipleIcon,
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
 
@@ -104,17 +103,6 @@ export function EmployerJobsPage() {
       description="Open a role, refine a draft, or close a search — every posting will be managed here."
       icon={Briefcase01Icon}
       planned={['Create and edit drafts', 'Publish and close postings', 'Track views and applicants']}
-    />
-  )
-}
-
-export function EmployerApplicationsPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Applications"
-      description="Review candidates, move them through the pipeline, and keep every decision in one place."
-      icon={UserMultipleIcon}
-      planned={['Filter the candidate inbox', 'Move through pipeline stages', 'Keep private notes and scores']}
     />
   )
 }

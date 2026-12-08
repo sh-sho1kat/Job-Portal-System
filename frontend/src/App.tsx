@@ -8,11 +8,11 @@ import { ProfilePage } from '@/features/user/profile/profile-page'
 import { ApplicationsPage } from '@/features/user/applications/applications-page'
 import { SavedJobsPage } from '@/features/user/saved/saved-jobs-page'
 import { ResumesPage } from '@/features/user/resumes/resumes-page'
+import { EmployerApplicationsPage } from '@/features/employer/applications/employer-applications-page'
 import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import {
   EmployerAiScreeningPage,
-  EmployerApplicationsPage,
   EmployerBillingPage,
   EmployerCandidatesPage,
   EmployerCompanyPage,
