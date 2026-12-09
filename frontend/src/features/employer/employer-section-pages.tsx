@@ -7,7 +7,6 @@ import {
   CreditCardIcon,
   Message01Icon,
   Settings02Icon,
-  UserCheckIcon,
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
 
@@ -22,9 +21,9 @@ type SectionPageProps = {
 }
 
 /**
- * Honest scaffold for the employer routes behind the overview. Each one names
- * the work it will hold, so the navigation is complete without pretending the
- * management screens already exist.
+ * Honest scaffold for the employer routes that are still planned. Each one
+ * names the work it will hold, so the navigation is complete without
+ * pretending the management screens already exist.
  */
 function EmployerSectionScaffold({ title, description, icon, planned }: SectionPageProps) {
   return (
@@ -124,17 +123,6 @@ export function EmployerCompanyPage() {
       description="Your public company page, verification, locations, and brand will live here."
       icon={Building02Icon}
       planned={['Edit the public profile', 'Manage locations and verification', 'Preview the careers page']}
-    />
-  )
-}
-
-export function EmployerCandidatesPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Candidates"
-      description="A talent pool across every role — search profiles, shortlist, and reach out."
-      icon={UserCheckIcon}
-      planned={['Search and filter profiles', 'Shortlists per role', 'Direct outreach and notes']}
     />
   )
 }

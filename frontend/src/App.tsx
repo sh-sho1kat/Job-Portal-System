@@ -9,6 +9,7 @@ import { ApplicationsPage } from '@/features/user/applications/applications-page
 import { SavedJobsPage } from '@/features/user/saved/saved-jobs-page'
 import { ResumesPage } from '@/features/user/resumes/resumes-page'
 import { EmployerApplicationsPage } from '@/features/employer/applications/employer-applications-page'
+import { EmployerCandidatesPage } from '@/features/employer/candidates/employer-candidates-page'
 import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
 import { EmployerCreateJobPage } from '@/features/employer/jobs/create/create-job-page'
 import { EmployerJobsPage } from '@/features/employer/jobs/employer-jobs-page'
@@ -16,7 +17,6 @@ import { EmployerLayout } from '@/features/employer/employer-layout'
 import {
   EmployerAiScreeningPage,
   EmployerBillingPage,
-  EmployerCandidatesPage,
   EmployerCompanyPage,
   EmployerMessagesPage,
   EmployerSettingsPage,
@@ -38,7 +38,7 @@ export default function App() {
         {/* The candidate's resumes — resume-service mirror in features/user/resumes. */}
         <Route path="/resumes" element={<ResumesPage />} />
 
-        {/* Employer workspace — dashboard shell plus its section scaffolds. */}
+        {/* Employer workspace — built hiring screens plus the remaining section scaffolds. */}
         <Route path="/employer" element={<EmployerLayout />}>
           <Route index element={<EmployerDashboardPage />} />
           <Route path="jobs" element={<EmployerJobsPage />} />
