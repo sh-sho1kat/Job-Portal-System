@@ -17,10 +17,8 @@ import { EmployerJobsPage } from '@/features/employer/jobs/employer-jobs-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import { EmployerCompanyPage } from '@/features/employer/company/company-page'
 import { EmployerBillingPage } from '@/features/employer/billing/billing-page'
-import {
-  EmployerMessagesPage,
-  EmployerSettingsPage,
-} from '@/features/employer/employer-section-pages'
+import { EmployerSettingsPage } from '@/features/employer/settings/settings-page'
+import { EmployerMessagesPage } from '@/features/employer/employer-section-pages'
 
 export default function App() {
   return (

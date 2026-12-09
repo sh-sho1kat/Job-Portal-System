@@ -4,7 +4,6 @@ import {
   Briefcase01Icon,
   Building02Icon,
   Message01Icon,
-  Settings02Icon,
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
 
@@ -114,13 +113,3 @@ export function EmployerCompanyPage() {
   )
 }
 
-export function EmployerSettingsPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Settings"
-      description="Account details, hiring notifications, and team access will be managed here."
-      icon={Settings02Icon}
-      planned={['Profile and contact details', 'Hiring notifications', 'Team access and roles']}
-    />
-  )
-}
