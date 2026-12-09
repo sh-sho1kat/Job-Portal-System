@@ -10,6 +10,7 @@ import { SavedJobsPage } from '@/features/user/saved/saved-jobs-page'
 import { ResumesPage } from '@/features/user/resumes/resumes-page'
 import { EmployerApplicationsPage } from '@/features/employer/applications/employer-applications-page'
 import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
+import { EmployerCreateJobPage } from '@/features/employer/jobs/create/create-job-page'
 import { EmployerJobsPage } from '@/features/employer/jobs/employer-jobs-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import {
@@ -17,7 +18,6 @@ import {
   EmployerBillingPage,
   EmployerCandidatesPage,
   EmployerCompanyPage,
-  EmployerCreateJobPage,
   EmployerMessagesPage,
   EmployerSettingsPage,
 } from '@/features/employer/employer-section-pages'

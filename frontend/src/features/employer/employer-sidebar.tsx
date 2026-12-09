@@ -49,7 +49,7 @@ const OVERVIEW_NAV: NavItem[] = [
 ]
 
 const WORKSPACE_NAV: NavItem[] = [
-  { label: 'All jobs', to: '/employer/jobs', icon: Briefcase01Icon },
+  { label: 'All jobs', to: '/employer/jobs', icon: Briefcase01Icon, end: true },
   { label: 'Create job', to: '/employer/jobs/new', icon: TaskAddIcon },
   { label: 'Applications', to: '/employer/applications', icon: UserMultipleIcon, badge: 6 },
   { label: 'Candidates', to: '/employer/candidates', icon: UserCheckIcon },

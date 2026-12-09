@@ -4,10 +4,11 @@ import {
   ArrowUpRight01Icon,
   Briefcase01Icon,
   Cancel01Icon,
+  CheckmarkCircle02Icon,
   Search02Icon,
   TaskAddIcon,
 } from '@hugeicons/core-free-icons'
-import { Link } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 import {
   AlertDialog,
@@ -39,10 +40,8 @@ import {
 import { cn } from '@/lib/utils'
 import type { EmployerJob, JobStatus } from './data'
 import {
-  DEMO_NOW,
   EMPLOYMENT_TYPE_LABEL,
   EXPERIENCE_LEVEL_LABEL,
-  JOBS,
   JOB_STATUS_LABEL,
   SEEDED_STATUSES,
   SORT_OPTIONS,
@@ -54,6 +53,13 @@ import {
   totalApplications,
   totalViews,
 } from './data'
+import {
+  closeEmployerJob,
+  deleteEmployerJob,
+  publishEmployerJob,
+  useEmployerJobs,
+  type CreatedJobRouteState,
+} from './store'
 import { JobDetail } from './components/job-detail'
 import { JobRow } from './components/job-row'
 
@@ -73,7 +79,9 @@ const CLAY_PRIMARY =
  * postings stay visible with their recorded outcome.
  */
 export function EmployerJobsPage() {
-  const [jobs, setJobs] = React.useState<EmployerJob[]>(JOBS)
+  const jobs = useEmployerJobs()
+  const location = useLocation()
+  const navigate = useNavigate()
   const [statusFilter, setStatusFilter] = React.useState<StatusFilter>('ALL')
   const [search, setSearch] = React.useState('')
   const [sort, setSort] = React.useState<(typeof SORT_OPTIONS)[number]['value']>('status')
@@ -81,6 +89,11 @@ export function EmployerJobsPage() {
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [pendingAction, setPendingAction] = React.useState<PendingAction | null>(null)
   const [announcement, setAnnouncement] = React.useState('')
+
+  const routeState = location.state as CreatedJobRouteState | null
+  const createdJob = routeState?.createdJobId
+    ? jobs.find((job) => job.id === routeState.createdJobId) ?? null
+    : null
 
   const counts = React.useMemo(() => statusCounts(jobs), [jobs])
   const applicants = totalApplications(jobs)
@@ -132,19 +145,7 @@ export function EmployerJobsPage() {
   }
 
   function publishJob(job: EmployerJob) {
-    setJobs((current) =>
-      current.map((item) =>
-        item.id === job.id
-          ? {
-              ...item,
-              status: 'ACTIVE',
-              publishedAt: item.publishedAt ?? DEMO_NOW,
-              closedAt: null,
-              updatedAt: DEMO_NOW,
-            }
-          : item,
-      ),
-    )
+    publishEmployerJob(job.id)
     setAnnouncement(`${job.title} published to the public job board.`)
   }
 
@@ -161,24 +162,22 @@ export function EmployerJobsPage() {
     const { kind, job } = pendingAction
 
     if (kind === 'delete') {
-      setJobs((current) => current.filter((item) => item.id !== job.id))
+      deleteEmployerJob(job.id)
       if (selectedId === job.id) {
         setSelectedId(null)
         setSheetOpen(false)
       }
       setAnnouncement(`${job.title} deleted from the workspace.`)
     } else {
-      setJobs((current) =>
-        current.map((item) =>
-          item.id === job.id
-            ? { ...item, status: 'CLOSED', closedAt: DEMO_NOW, updatedAt: DEMO_NOW }
-            : item,
-        ),
-      )
+      closeEmployerJob(job.id)
       setAnnouncement(`${job.title} closed to new applications.`)
     }
 
     setPendingAction(null)
+  }
+
+  function dismissCreatedNotice() {
+    navigate(location.pathname, { replace: true, state: null })
   }
 
   return (
@@ -254,6 +253,49 @@ export function EmployerJobsPage() {
           </Link>
         </div>
       </header>
+
+      {createdJob ? (
+        <div
+          role="status"
+          className="mt-5 flex flex-col gap-3 rounded-[var(--neu-radius-surface)] border border-[color:var(--success)]/25 bg-[color:var(--success)]/8 px-4 py-3 sm:flex-row sm:items-center"
+        >
+          <span
+            aria-hidden="true"
+            className="grid size-8 shrink-0 place-items-center rounded-full bg-[color:var(--success)]/15 text-[var(--neu-success-text)]"
+          >
+            <HugeiconsIcon icon={CheckmarkCircle02Icon} strokeWidth={2} className="size-4" />
+          </span>
+          <div className="min-w-0 flex-1">
+            <p className="text-[12.5px] font-semibold text-[var(--foreground)]">
+              {createdJob.status === 'DRAFT'
+                ? `“${createdJob.title}” saved as a draft.`
+                : createdJob.status === 'ACTIVE'
+                  ? `“${createdJob.title}” is live on the job board.`
+                  : `“${createdJob.title}” is now ${JOB_STATUS_LABEL[createdJob.status].toLowerCase()}.`}
+            </p>
+            <p className="mt-0.5 text-[11px] leading-4 text-[var(--muted-foreground)]">
+              {createdJob.status === 'DRAFT'
+                ? 'Publish it from the ledger when the brief is ready.'
+                : createdJob.status === 'ACTIVE'
+                  ? 'Candidates can now find and apply to this role.'
+                  : 'You can review the posting and its history from the ledger.'}
+            </p>
+          </div>
+          <div className="flex shrink-0 flex-wrap items-center gap-2">
+            <Button variant="soft" size="sm" onClick={() => openJob(createdJob)}>
+              View posting
+            </Button>
+            <Button
+              variant="ghost"
+              size="sm"
+              className="h-8 px-2 text-[11px]"
+              onClick={dismissCreatedNotice}
+            >
+              Dismiss
+            </Button>
+          </div>
+        </div>
+      ) : null}
 
       <div
         className="mt-5 flex items-center gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
@@ -423,8 +465,8 @@ export function EmployerJobsPage() {
 
       <p className="mt-5 flex flex-wrap items-center gap-1.5 text-[10.5px] leading-4 text-[var(--muted-foreground)]">
         <span className="size-1.5 rounded-full bg-[var(--primary)]" aria-hidden="true" />
-        Posting data is seeded. Publish, close, and delete update locally until the owner-scoped job
-        endpoints are wired.
+        Posting data is seeded. New roles and lifecycle actions update locally until the
+        owner-scoped job endpoints are wired.
       </p>
 
       <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>

@@ -9,6 +9,7 @@ export { JOB_STATUS_LABEL, JOB_STATUS_TONE }
  *
  * Shapes follow job-service's `DetailedJobResponse`, the response returned by
  * the owner-scoped endpoints:
+ *   create     → POST /api/jobs/create (always starts as DRAFT)
  *   list       → GET  /api/jobs/my-jobs?page=0&size=20
  *   detail     → GET  /api/jobs/{id} (public + view count) / admin detail
  *   update     → PUT  /api/jobs/{id} (full replace; rejected postings return to DRAFT)
@@ -137,13 +138,13 @@ export const COMPANY: CompanySummary = {
  */
 export const DEMO_NOW = '2025-12-05T18:30:00Z'
 
-const POSTED_BY = 1001
+export const DEMO_OWNER_ID = 1001
 
 function createJob(job: Omit<EmployerJob, 'companyId' | 'postedByOwnerId' | 'company'>): EmployerJob {
   return {
     ...job,
     companyId: COMPANY.id,
-    postedByOwnerId: POSTED_BY,
+    postedByOwnerId: DEMO_OWNER_ID,
     company: COMPANY,
   }
 }

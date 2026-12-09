@@ -3,7 +3,8 @@
 Hirely is the web client of the Job Portal System: a public landing page with
 job search, a jobs workspace with filtering, sorting, and AI-search UI, a job
 details page with a local AI skills-gap analysis, and an employer workspace
-with a hiring dashboard. Data is currently a static placeholder set — the
+with a hiring dashboard, an application review inbox, a job posting ledger,
+and a guided job composer. Data is currently a static placeholder set — the
 service layer behind it is the next integration step.
 
 ## Stack
@@ -40,9 +41,9 @@ Routing is client-side via `react-router-dom` (`src/App.tsx`):
 | `/applications` | My applications — one self-contained card per application in the job-card shape (company plate, title, meta row, status badge), so the progress and the facts are visible without a second click: status chips with live counts (backend `ApplicationStatus`), search over job title/company, newest/oldest ordering, and on each card the status timeline (Applied → Reviewing → Shortlisted → Interview → Offer; closed paths noted with the withdrawal reason), applied/salary-in-taka/available-from facts, a star toggle, and Withdraw (live statuses only) with an optional reason that flips the card to Withdrawn — mirroring `POST /api/applications/{id}/withdraw`. Cards are not clickable; the explicit "View job posting" link leads to the job, and a withdrawn card's reason opens in a dialog instead of cluttering the card. Reached from the navbar's "My applications" link |
 | `/saved` | Saved jobs — the candidate's bookmarked listings as standard job cards (same card as the jobs workspace, whole card → job detail), with a trash control on each card that pulls the bookmark without touching the job (reversible via the bookmark toggle on the jobs page); count in the header, empty state with a "Browse jobs" link. Reached from the navbar's "Saved jobs" link |
 | `/resumes` | My resumes — reference layout: header with a "+ New resume" primary action, an amber "Default resume" banner (names the resume that goes out when none is chosen), and a card grid closing with a dashed new-resume tile ("Pick a template to get started"). Each card: file plate, title, template badge (`ResumeTemplateType`), the backend's completion score as label + bar, updated date + visibility (`ResumeVisibility`) with icons, View (the section sidebar — `view/`, built on the shared `Sidebar` primitive: a **left rail** on desktop with a section menu beside the detail shown in the main area (`view-sidebar.tsx` + `view-detail.tsx`; the rail sits a step darker than the page via scoped `--neu-rail-ink*` shade tokens) and a **left sheet** carrying menu + content on mobile — registry and shared rows live in `sections.tsx`, and every aggregate has its own editable page — `personal-info.tsx`, `summary.tsx`, `work-experience.tsx`, `education.tsx`, `skills.tsx`, `projects.tsx`, `certifications.tsx`, `awards.tsx`, `languages.tsx`, `settings-section.tsx` — mirroring the backend aggregates: Personal Info, Summary, Work Experience, Education, Skills, Projects, Certifications, Awards, Languages, Settings; **Personal Info is editable inline** — a read view laid out as a highlighted nameplate header (raised panel, accent-filled monogram plate, name + headline, Edit) followed by the record section by section — Personal details (gender/nationality/date of birth), Contact, Address (each field on its own labeled row — street, city, state, country, zip; side-by-side tiles with prominent titles), Links (site-name tiles) — with an inline form mirroring `PATCH /api/resumes/{resumeId}/personal-info` (`PersonalInfoRequest`: same required fields, `RegexPatterns` email/phone/http-URL checks, `MM-dd-yyyy` date of birth picked through the shared `DatePicker` popover (`components/ui/date-picker.tsx` + `calendar.tsx`, future dates disabled; string ↔ `Date` converters live in `data.ts`), and a "Same as present address" checkbox (shared `Checkbox`) that copies the present address into the permanent one and keeps mirroring edits while ticked, locking the permanent fields); saves through the store's personal-info seam). **Summary is editable inline too** (`summary.tsx`): a read paragraph with Edit/Add summary, and a textarea form with a live 5,000-character counter (`SUMMARY_MAX`), Save disabled until changed, and "Write with AI" drafting from the resume's own record (`ai.ts`, seam for `POST /api/ai/resume/summary`) — the other sections edit inline the same way, add/edit/delete rows against their aggregate endpoints through the store seams — with the apply flow's preview dialog behind "Document preview" in the rail footer) · Edit (title/template/visibility via `PUT /api/resumes/{id}`, `UpdateResumeRequest`) · Delete (confirm dialog stating the backend's soft-delete rule), a full-width "AI Career Feedback" button standing in for `POST /api/ai/resume/career-feedback` (`CareerFeedbackResponse`: profile strength, overall summary, shortlisting issues, prioritized improvements), and a "Default resume"/"Set as default" row (`POST /api/resumes/{id}/set-default`). Create mirrors `POST /api/resumes/create` (`ResumeRequest` — starts empty, completion 0). Reached from the navbar's "My resumes" link |
-| `/employer/*` | Employer sub-routes, all inside the shell above — `jobs` (All jobs), `jobs/new` (Create job — the dashboard's "Post a job" lands here), `applications`, `candidates`, `ai-screening`, `messages`, `company`, `billing`, `settings`. Each is an `EmployerSectionScaffold`: the section's title, description, planned-feature chips, and links back to the overview — honest placeholders until their management screens are built; the topbar breadcrumb titles come from `PAGE_TITLES` |
+| `/employer/*` | Employer sub-routes, all inside the shell above — `applications` is the built candidate inbox (status chips with counts, search, role filter, starred toggle, newest/oldest/AI-score sort, and a master-detail view: candidate table on the left, full application + AI-screening snapshot + resume + private notes on the right; status moves and rejection are gated by the backend's active-stage rules, and below `xl` the detail opens in a sheet; the jobs ledger's "Review applications" deep-links into this inbox with `?job=<id>`, which seeds the role filter); `jobs` is the built posting ledger (status chips with live counts, search, status/updated/applicant/title sort, inline publish and close actions, and a detail sheet with the full brief, activity stats, lifecycle actions, delete confirmation, and an application-inbox link); `jobs/new` is the four-step job composer (Role → Logistics → Description → Review) with a live candidate preview and a required-fields checklist in the right rail on wide screens, back/continue gated by per-step validation, a mobile step counter, save-as-draft and publish paths sharing the backend's required-field checks, and a one-shot success hand-off into the ledger; `candidates`, `ai-screening`, `messages`, `company`, `billing`, and `settings` remain `EmployerSectionScaffold`s: title, description, planned-feature chips, and links back to the overview — honest placeholders until their management screens are built; the topbar breadcrumb titles come from `PAGE_TITLES` |
 | `/profile` | Account page — one column of cards, top to bottom: identity (avatar with a LinkedIn-style change-photo option via its dialog, name, role; slightly deeper card shade as the anchor card), Personal details (view mode; "Edit profile" flips the rows to inline fields — no dialog; email locked), Security (role, status, change password collapsed behind its option, with a live rules checklist mirroring `ChangePasswordRequest`), Activity (two bare fact tiles side by side — icon + label above, value below: "Member Since" / "Last Login", "March 2, 2026" dates and "08:10 AM" 12-hour timestamps), Session (sign out + delete account behind a confirm dialog). Dev-only `?role=employer` previews the employer variant. My company page is intentionally deferred until its service is wired |
-| `/employer` | Employer workspace shell + hiring dashboard. The shell (`employer-layout.tsx`) scopes the warm **Clay** palette to `<html>` via `.employer-theme` while mounted (light + dark token blocks in `index.css`), so every portal inherits it and candidate pages return to Graphite on the next route. **Sidebar** (`employer-sidebar.tsx`): brand + verified-company plate, three nav groups — Overview (Dashboard), Workspace (All jobs, Create job, Applications with unread badge, Candidates), Tools (AI screening, Messages with badge) — then Company (Company profile, Billing & plans, Settings) and a footer with the account holder plus **Log out** (`POST /api/auth/logout` seam → `/`); the rail carries its own shaded surface tone shared with the top bar, collapses to icon rail with tooltips, and becomes a drawer on mobile. **Top bar** (`employer-topbar.tsx`): sidebar trigger, breadcrumb, "View job board", theme toggle, notification bell, and an icon-only profile button → settings. **Dashboard** (`dashboard/`): four metric cards (icon tile, big value, trend pill), then two independent columns — left: "Applications received" (custom SVG line chart with a **"View exact data"** disclosure that reveals the weekly table below the plot, neumorphism-ui chart pattern; peak week caption computed from the data) and "AI Screening Insights" (auto-shortlists, high-potential reviews, and a job-description suggestion, tone-tinted icons); right: "Hiring pipeline" (stage bars) and "Needs attention" (action rows + "Review all applications") — followed by full-width "Recent applications" (candidate table: position + job location with map pin, status badge, AI-score pill colored red → accent → green by score band over a tiny meter, applied timestamp, row action), "Your postings", and the "Company page" card last. Card pairs are naturally height-matched (no stretch/lock): opening the exact-data table grows only the left column. Column nav scaffolds (`employer-section-pages.tsx`) hold the routes below with "planned for this section" chips |
+| `/employer` | Employer workspace shell + hiring dashboard. The shell (`employer-layout.tsx`) scopes the warm **Clay** palette to `<html>` via `.employer-theme` while mounted (light + dark token blocks in `index.css`), so every portal inherits it and candidate pages return to Graphite on the next route. **Sidebar** (`employer-sidebar.tsx`): brand + verified-company plate, three nav groups — Overview (Dashboard), Workspace (All jobs, Create job, Applications with unread badge, Candidates), Tools (AI screening, Messages with badge) — then Company (Company profile, Billing & plans, Settings) and a footer with the account holder plus **Log out** (`POST /api/auth/logout` seam → `/`); the rail carries its own shaded surface tone shared with the top bar, collapses to icon rail with tooltips, and becomes a drawer on mobile. **Top bar** (`employer-topbar.tsx`): sidebar trigger, breadcrumb, "View job board", theme toggle, notification bell, and an icon-only profile button → settings. **Dashboard** (`dashboard/`): four metric cards (icon tile, big value, trend pill), then two independent columns — left: "Applications received" (custom SVG line chart with a **"View exact data"** disclosure that reveals the weekly table below the plot, neumorphism-ui chart pattern; peak week caption computed from the data) and "AI Screening Insights" (auto-shortlists, high-potential reviews, and a job-description suggestion, tone-tinted icons); right: "Hiring pipeline" (stage bars) and "Needs attention" (action rows + "Review all applications") — followed by full-width "Recent applications" (candidate table: position + job location with map pin, status badge, AI-score pill colored red → accent → green by score band over a tiny meter, applied timestamp, row action), "Your postings", and the "Company page" card last. Card pairs are naturally height-matched (no stretch/lock): opening the exact-data table grows only the left column. The applications inbox, job ledger, and job composer are their own features (`applications/`, `jobs/`; the ledger and composer share `jobs/store.ts`); `employer-section-pages.tsx` still holds the remaining routes with "planned for this section" chips |
 
 **Landing search hand-off.** The hero search, popular-search links, and footer
 searches navigate to `/jobs?q=<title>&l=<location>`. `job-page.tsx` reads those
@@ -84,8 +85,15 @@ src/
 │  │  ├─ employer-layout.tsx    # shell: SidebarProvider + themed <html>, top bar + outlet
 │  │  ├─ employer-sidebar.tsx   # nav groups + account + Log out (signOut seam)
 │  │  ├─ employer-topbar.tsx    # breadcrumb, job board link, theme, bell, profile icon
-│  │  ├─ employer-section-pages.tsx  # scaffolds for jobs/new, candidates, ai-screening,
+│  │  ├─ employer-section-pages.tsx  # scaffolds for candidates, ai-screening,
 │  │  │                         # messages, company, billing, settings
+│  │  ├─ applications/    # employer candidate inbox: data.ts (ApplicationResponse mirror
+│  │  │                   # + 17 seeded applications) + page + components/ (application
+│  │  │                   # row, detail pane, AI score ring/pill, private notes, reject dialog)
+│  │  ├─ jobs/            # posting ledger + composer: data.ts (DetailedJobResponse mirror
+│  │  │                   # + 8 seeds), store.ts (shared ledger state), taxonomy.ts (local
+│  │  │                   # category/skill/tag options); page + components/ (job row, detail
+│  │  │                   # sheet); create/ (four-step form, validation, preview, checklist)
 │  │  └─ dashboard/       # hiring overview: data.ts (DTO mirrors + demo rows) + page +
 │  │                      # components/ — applications-chart (exact-data disclosure),
 │  │                      # metric-ribbon, pipeline-card, ai-insights-card,
@@ -228,8 +236,8 @@ All data is client-side and static; these lines are the wiring points:
   `appliedAt` (`Instant`), and `screening` — the exact
   `ApplicationScreeningResponse` shape: `aiShortListStatus`
   (`AiShortListStatus`: NOT_SCREENED / AUTO_SHORTLISTED / REVIEW_RECOMMENDED /
-  PENDING_REVIEW) + `aiScore`, which drives the AI-score pill's red → accent →
-  green bands); `EMPLOYER.company` mirrors `CompanyResponse` from
+  PENDING_REVIEW / LOW_MATCH) + `aiScore`, which drives the AI-score pill's
+  red → accent → green bands); `EMPLOYER.company` mirrors `CompanyResponse` from
   company-service (`GET /api/companies/my-company`) with verification derived
   from `companyStatus === 'ACTIVE'` (there is no `verified` flag), and the
   user block maps `ROLE_EMPLOYER`. Wire the seams: applications via
@@ -240,6 +248,51 @@ All data is client-side and static; these lines are the wiring points:
   keep them local or add an aggregation endpoint when the data layer lands.
   The employer sidebar's Log out calls the same `signOut` seam as the
   profile page (`POST /api/auth/logout`) and returns to `/`.
+- `features/employer/applications/data.ts` — the employer inbox is seeded with
+  17 applications so the split view is usable without auth, a company id, or a
+  shared API client. Shapes mirror `ApplicationResponse` (candidate/company/job
+  summaries, resume summary, cover letter, salary/availability, status, star,
+  notes, withdrawal, timestamps, screening). Wire `GET
+  /api/companies/{companyId}/applications` with `CompanyApplicationFilterRequest`
+  (`job`, `status`, `isStarred`, `aiShortListStatus`, `minAiScore`, `sortBy`,
+  page/size), plus the detail, star/unstar, status, and note endpoints; the
+  `sortBy` vocabulary is kept as `appliedAt` / `starred` / `aiScore`. Notes are
+  filtered by the service to the current author, so the UI labels them private
+  and only seeds the signed-in reviewer. `NEXT_STATUS` mirrors forward moves;
+  rejection is limited to active stages and terminal cards show the recorded
+  withdrawal. Local status/star/note edits use a fixed `DEMO_NOW` so the demo
+  timeline stays internally consistent until the service is wired. The inbox
+  reads an optional `?job=<jobId>` on mount so the jobs ledger can open it
+  pre-filtered to one role.
+- `features/employer/jobs/data.ts` — eight seeded postings shaped after
+  job-service's `DetailedJobResponse`, so the ledger can be used without auth,
+  an owner id, or a shared API client. Wire `GET /api/jobs/my-jobs` (paged),
+  `PUT /api/jobs/{id}` (full-replace edit; rejected postings return to draft),
+  `POST /api/jobs/{id}/publish` (draft → active), `POST /api/jobs/{id}/close`
+  (active → closed), and `DELETE /api/jobs/{id}` (soft delete). `NEXT_JOB_STATUS`
+  mirrors the two owner-side transitions; suspended, rejected, filled, and
+  expired postings stay visible with recorded outcomes. Applicant counts match
+  the 17 seeded inbox rows, and local lifecycle moves use the same `DEMO_NOW`
+  as the inbox. `categoryId` / `skillIds` / `tagIds` stay numeric until the
+  taxonomy lookups land. The "Review applications" links pass `?job=<id>` into
+  `features/employer/applications`.
+- `features/employer/jobs/create/` — the four-step composer maps to
+  `POST /api/jobs/create`: Role (title, category, employment, experience, work
+  mode, openings), Logistics (location, compensation, deadlines), Description
+  (about/responsibilities/requirements/benefits plus skills and tags), Review.
+  `data.ts` holds the typed form, DTO-aligned validation (title/category,
+  city/country except remote, salary range/period, future dates, 20 skill/tag
+  cap), and the payload builder. The live preview and required-field checklist
+  sit in the sticky right rail on `xl` screens; the stepper collapses to a
+  counter on mobile. `taxonomy.ts` supplies local category/skill/tag ids for
+  the numeric `CreateJobRequest` fields — swap it for `GET
+  /api/job-categories`, `GET /api/job-skills`, and `GET /api/job-tags` when the
+  taxonomy client lands. "Save as draft" creates a `DRAFT`; "Publish job"
+  models create followed by `POST /api/jobs/{id}/publish` and lands `ACTIVE`.
+  The shared `features/employer/jobs/store.ts` adds the posting to the same
+  ledger, and a route-state hand-off shows a one-shot success banner with
+  View/Dismiss. Both actions require the full set of backend-required fields;
+  a hard reload restores the seeded ledger.
 - `features/employer/dashboard/components/applications-chart.tsx` — the weekly
   trend and its exact-data table read the same `APPLICATION_TREND` array;
   the disclosure follows the `@neumorphism-ui` chart pattern (registry

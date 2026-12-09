@@ -7,7 +7,6 @@ import {
   CreditCardIcon,
   Message01Icon,
   Settings02Icon,
-  TaskAddIcon,
   UserCheckIcon,
 } from '@hugeicons/core-free-icons'
 import { Link } from 'react-router-dom'
@@ -125,17 +124,6 @@ export function EmployerCompanyPage() {
       description="Your public company page, verification, locations, and brand will live here."
       icon={Building02Icon}
       planned={['Edit the public profile', 'Manage locations and verification', 'Preview the careers page']}
-    />
-  )
-}
-
-export function EmployerCreateJobPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Create job"
-      description="Draft a new role — description, requirements, and compensation will be composed here."
-      icon={TaskAddIcon}
-      planned={['Guided posting form', 'Save drafts and publish', 'Screening question setup']}
     />
   )
 }
