@@ -83,21 +83,28 @@ export function EmployerApplicationsPage() {
   const [starredOnly, setStarredOnly] = React.useState(false)
   const [search, setSearch] = React.useState('')
   const [sort, setSort] = React.useState<SortOption>('newest')
-  const [selectedId, setSelectedId] = React.useState<number>(APPLICATIONS[0]?.id ?? 0)
+  const [selectedId, setSelectedId] = React.useState<number>(() => {
+    const requested = Number(searchParams.get('application'))
+    return Number.isFinite(requested) && APPLICATIONS.some((application) => application.id === requested)
+      ? requested
+      : (APPLICATIONS[0]?.id ?? 0)
+  })
   const [sheetOpen, setSheetOpen] = React.useState(false)
   const [announcement, setAnnouncement] = React.useState('')
   const detailRef = React.useRef<HTMLDivElement>(null)
 
   /**
-   * The job ledger hands off with `?job=<id>`. The filter initializer above
-   * applies it on mount; remove the param afterwards so clearing filters does
-   * not silently come back on refresh.
+   * The job ledger hands off with `?job=<id>`, and the screening desk can open
+   * a specific application with `?application=<id>`. The initializers above
+   * apply both on mount; remove them afterwards so clearing filters does not
+   * silently come back on refresh.
    */
   React.useEffect(() => {
-    if (!searchParams.has('job')) return
+    if (!searchParams.has('job') && !searchParams.has('application')) return
 
     const next = new URLSearchParams(searchParams)
     next.delete('job')
+    next.delete('application')
     setSearchParams(next, { replace: true })
   }, [searchParams, setSearchParams])
 

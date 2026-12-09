@@ -286,26 +286,26 @@ export const AI_INSIGHTS: AiInsight[] = [
   {
     id: 'ai-auto-shortlist',
     tone: 'shortlist',
-    title: '15 candidates auto-shortlisted today',
+    title: '5 candidates auto-shortlisted today',
     detail:
-      'Based on AI analysis, these candidates match 90%+ of your job requirements for the Senior React Developer position.',
+      'Across three live roles, the screening pass cleared the 85-point bar. Skills coverage carried every suggestion — open the desk to read the evidence.',
     href: '/employer/ai-screening',
   },
   {
-    id: 'ai-high-potential',
+    id: 'ai-human-read',
     tone: 'review',
-    title: '3 high-potential candidates need review',
+    title: '8 scored candidates need a human read',
     detail:
-      'These candidates have exceptional skills but limited experience. Worth considering for junior roles.',
+      'Five are flagged for a closer review and three sit in the middle band. The model makes suggestions, not decisions.',
     href: '/employer/ai-screening',
   },
   {
-    id: 'ai-job-description',
+    id: 'ai-first-pass',
     tone: 'suggestion',
-    title: 'Suggestion: Update job description',
+    title: 'Suggestion: 2 applications are waiting for a first pass',
     detail:
-      'Your DevOps Engineer posting has a low application rate. Consider adjusting the salary range or requirements.',
-    href: '/employer/jobs',
+      'Both are on the Senior Backend Engineer role. Run their first screening pass, then read the evidence against the rubric.',
+    href: '/employer/ai-screening',
   },
 ]
 

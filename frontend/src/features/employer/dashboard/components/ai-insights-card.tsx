@@ -88,7 +88,7 @@ export function AiInsightsCard() {
             className: 'w-full justify-between text-[var(--neu-accent-ink)]',
           })}
         >
-          View AI Dashboard
+          Open screening desk
           <HugeiconsIcon icon={ArrowRight01Icon} strokeWidth={2} aria-hidden="true" className="size-3.5" />
         </Link>
       </CardFooter>

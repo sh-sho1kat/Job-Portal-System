@@ -1,6 +1,5 @@
 import { HugeiconsIcon } from '@hugeicons/react'
 import {
-  AiBrain01Icon,
   ArrowLeft01Icon,
   Briefcase01Icon,
   Building02Icon,
@@ -91,17 +90,6 @@ function EmployerSectionScaffold({ title, description, icon, planned }: SectionP
         </div>
       </Card>
     </div>
-  )
-}
-
-export function EmployerAiScreeningPage() {
-  return (
-    <EmployerSectionScaffold
-      title="AI screening"
-      description="Automated first-pass screening — match scores, shortlist suggestions, and review flags will live here."
-      icon={AiBrain01Icon}
-      planned={['Per-role screening criteria', 'Match score explanations', 'Review flagged applications']}
-    />
   )
 }
 

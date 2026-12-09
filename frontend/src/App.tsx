@@ -9,13 +9,13 @@ import { ApplicationsPage } from '@/features/user/applications/applications-page
 import { SavedJobsPage } from '@/features/user/saved/saved-jobs-page'
 import { ResumesPage } from '@/features/user/resumes/resumes-page'
 import { EmployerApplicationsPage } from '@/features/employer/applications/employer-applications-page'
+import { EmployerScreeningPage } from '@/features/employer/screening/employer-screening-page'
 import { EmployerCandidatesPage } from '@/features/employer/candidates/employer-candidates-page'
 import { EmployerDashboardPage } from '@/features/employer/dashboard/employer-dashboard-page'
 import { EmployerCreateJobPage } from '@/features/employer/jobs/create/create-job-page'
 import { EmployerJobsPage } from '@/features/employer/jobs/employer-jobs-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import {
-  EmployerAiScreeningPage,
   EmployerBillingPage,
   EmployerCompanyPage,
   EmployerMessagesPage,
@@ -45,7 +45,7 @@ export default function App() {
           <Route path="jobs/new" element={<EmployerCreateJobPage />} />
           <Route path="applications" element={<EmployerApplicationsPage />} />
           <Route path="candidates" element={<EmployerCandidatesPage />} />
-          <Route path="ai-screening" element={<EmployerAiScreeningPage />} />
+          <Route path="ai-screening" element={<EmployerScreeningPage />} />
           <Route path="messages" element={<EmployerMessagesPage />} />
           <Route path="company" element={<EmployerCompanyPage />} />
           <Route path="billing" element={<EmployerBillingPage />} />
