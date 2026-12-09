@@ -16,8 +16,8 @@ import { EmployerCreateJobPage } from '@/features/employer/jobs/create/create-jo
 import { EmployerJobsPage } from '@/features/employer/jobs/employer-jobs-page'
 import { EmployerLayout } from '@/features/employer/employer-layout'
 import { EmployerCompanyPage } from '@/features/employer/company/company-page'
+import { EmployerBillingPage } from '@/features/employer/billing/billing-page'
 import {
-  EmployerBillingPage,
   EmployerMessagesPage,
   EmployerSettingsPage,
 } from '@/features/employer/employer-section-pages'

@@ -3,7 +3,6 @@ import {
   ArrowLeft01Icon,
   Briefcase01Icon,
   Building02Icon,
-  CreditCardIcon,
   Message01Icon,
   Settings02Icon,
 } from '@hugeicons/core-free-icons'
@@ -111,17 +110,6 @@ export function EmployerCompanyPage() {
       description="Your public company page, verification, locations, and brand will live here."
       icon={Building02Icon}
       planned={['Edit the public profile', 'Manage locations and verification', 'Preview the careers page']}
-    />
-  )
-}
-
-export function EmployerBillingPage() {
-  return (
-    <EmployerSectionScaffold
-      title="Billing & plans"
-      description="Your subscription, featured-posting credits, and invoices will be managed here."
-      icon={CreditCardIcon}
-      planned={['Plan comparison and upgrade', 'Featured-posting credits', 'Invoices and payment methods']}
     />
   )
 }
