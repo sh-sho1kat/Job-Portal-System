@@ -35,6 +35,7 @@ import {
 import { signOut } from '@/features/user/profile/data'
 import { cn } from '@/lib/utils'
 import { EMPLOYER } from './dashboard/data'
+import { useUnreadMessageCount } from './messages/store'
 
 interface NavItem {
   label: string
@@ -57,7 +58,7 @@ const WORKSPACE_NAV: NavItem[] = [
 
 const TOOLS_NAV: NavItem[] = [
   { label: 'AI screening', to: '/employer/ai-screening', icon: AiBrain01Icon },
-  { label: 'Messages', to: '/employer/messages', icon: Message01Icon, badge: 3 },
+  { label: 'Messages', to: '/employer/messages', icon: Message01Icon },
 ]
 
 const COMPANY_NAV: NavItem[] = [
@@ -133,6 +134,7 @@ function EmployerNavItem({ item, collapsed, active }: { item: NavItem; collapsed
  */
 export function EmployerSidebar() {
   const navigate = useNavigate()
+  const unreadMessages = useUnreadMessageCount()
   const { pathname } = useLocation()
   const { state, isMobile, setOpenMobile } = useSidebar()
   // The mobile sheet always shows the full rail, even when the desktop rail
@@ -224,9 +226,20 @@ export function EmployerSidebar() {
           <SidebarGroupLabel>Tools</SidebarGroupLabel>
           <SidebarGroupContent>
             <SidebarMenu>
-              {TOOLS_NAV.map((item) => (
-                <EmployerNavItem key={item.to} item={item} collapsed={collapsed} active={isActive(item)} />
-              ))}
+              {TOOLS_NAV.map((item) => {
+                const resolved =
+                  item.to === '/employer/messages'
+                    ? { ...item, badge: unreadMessages > 0 ? unreadMessages : undefined }
+                    : item
+                return (
+                  <EmployerNavItem
+                    key={item.to}
+                    item={resolved}
+                    collapsed={collapsed}
+                    active={isActive(item)}
+                  />
+                )
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>

@@ -18,7 +18,7 @@ import { EmployerLayout } from '@/features/employer/employer-layout'
 import { EmployerCompanyPage } from '@/features/employer/company/company-page'
 import { EmployerBillingPage } from '@/features/employer/billing/billing-page'
 import { EmployerSettingsPage } from '@/features/employer/settings/settings-page'
-import { EmployerMessagesPage } from '@/features/employer/employer-section-pages'
+import { EmployerMessagesPage } from '@/features/employer/messages/employer-messages-page'
 
 export default function App() {
   return (
@@ -36,7 +36,7 @@ export default function App() {
         {/* The candidate's resumes — resume-service mirror in features/user/resumes. */}
         <Route path="/resumes" element={<ResumesPage />} />
 
-        {/* Employer workspace — built hiring screens plus the remaining section scaffolds. */}
+        {/* Employer workspace — hiring screens, messages, and company operations. */}
         <Route path="/employer" element={<EmployerLayout />}>
           <Route index element={<EmployerDashboardPage />} />
           <Route path="jobs" element={<EmployerJobsPage />} />
